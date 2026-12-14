@@ -14,8 +14,6 @@
 <meta property="og:image" content="https://ukcr-tracker-site.pages.dev/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <!--SEO-->
-<link rel="alternate" type="application/atom+xml" title="Updates (Atom)" href="/feed.xml">
-<link rel="alternate" type="application/rss+xml" title="Updates (RSS)" href="/rss.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%88%3C/text%3E%3C/svg%3E">
 <script>try{var R=document.documentElement,T=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"),A=localStorage.getItem("vacc")||localStorage.getItem("accent");R.dataset.theme=T;if(/^#[0-9a-f]{6}$/i.test(A))R.style.setProperty("--accent",A);var M=localStorage.getItem("motion");if(M==="reduce"||M==="full")R.dataset.motion=M}catch(e){document.documentElement.dataset.theme="dark"}
 var m=location.pathname.match(/^\/w\/([0-9a-z_-]+)/i);if(m&&!location.hash)history.replaceState(null,"","/#week-"+m[1])</script>
@@ -170,6 +168,20 @@ footer.site{max-width:980px;margin:0 auto;padding:0 22px 24px;display:flex;gap:1
 .vis{display:inline-block;font-size:.68rem;padding:2px 8px;border-radius:99px;border:1px solid #f5b942;color:#f5b942;margin-left:6px}
 @media(prefers-reduced-motion:reduce){:root:not([data-motion=full]) *,:root:not([data-motion=full]) *::before,:root:not([data-motion=full]) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 :root[data-motion=reduce] *,:root[data-motion=reduce] *::before,:root[data-motion=reduce] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+/* admin refresh */
+.adm .card{border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.14)}
+.adm .tabs{position:sticky;top:0;z-index:6;background:var(--bg,#0f1117);border:0;padding:8px 0}
+.adm .tabs button{border:1px solid var(--line);border-radius:999px;padding:9px 15px}
+.adm .tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.adm input,.adm select,.adm textarea{border-radius:10px}
+.qt .row2{display:flex;gap:10px;align-items:center;margin-top:8px}.qt input[type=range]{flex:1;height:32px;accent-color:var(--accent)}
+.qw{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}.qw .btn{white-space:nowrap}
+@media (max-width:640px){
+.adm input,.adm select,.adm textarea{font-size:16px;max-width:100%}
+.adm .btn{min-height:42px}
+.adm .admtop{flex-direction:column;align-items:stretch;gap:10px}.adm .admact>*{flex:1;text-align:center}
+.adm .trow .t1{grid-template-columns:1fr!important}.adm .trow .t2{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -182,8 +194,8 @@ footer.site{max-width:980px;margin:0 auto;padding:0 22px 24px;display:flex;gap:1
   <button class="btn tgl" id="theme" type="button"></button>
   <div class="palette" id="palp" hidden></div>
 </header>
-<main id="app"><div role="status" aria-busy="true" aria-label="Loading"><div class="sk" style="margin:50px auto 24px;width:min(420px,70%);height:46px"></div><div class="sk" style="height:18px;width:min(300px,50%);margin:0 auto 34px"></div><div class="sk" style="height:150px;margin-bottom:14px;border-radius:16px"></div><div class="sk" style="height:96px;margin-bottom:14px;border-radius:16px"></div><div class="sk" style="height:96px;border-radius:16px"></div></div><noscript><p class="muted" style="text-align:center;margin-top:40px">This tracker needs JavaScript for its interactive parts. You can still follow updates through the <a href="/feed.xml">Atom feed</a> or <a href="/rss.xml">RSS feed</a>.</p></noscript></main>
-<footer class="site noprint"><a href="#changelog">Changelog</a><a href="#status">Status</a><a href="/feed.xml">Atom feed</a><a href="/rss.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></footer>
+<main id="app"><div role="status" aria-busy="true" aria-label="Loading"><div class="sk" style="margin:50px auto 24px;width:min(420px,70%);height:46px"></div><div class="sk" style="height:18px;width:min(300px,50%);margin:0 auto 34px"></div><div class="sk" style="height:150px;margin-bottom:14px;border-radius:16px"></div><div class="sk" style="height:96px;margin-bottom:14px;border-radius:16px"></div><div class="sk" style="height:96px;border-radius:16px"></div></div><noscript><p class="muted" style="text-align:center;margin-top:40px">This tracker needs JavaScript for its interactive parts.</p></noscript></main>
+<footer class="site noprint"><a href="#changelog">Changelog</a><a href="#status">Status</a></footer>
 <div class="toast" id="toast" role="status"></div>
 <div id="warn" hidden style="position:sticky;top:0;z-index:30;background:#b3261e;color:#fff;padding:10px 16px;text-align:center;font-size:.9rem;line-height:1.4"></div>
 <div class="uptime"><span class="dot"></span><a class="up" href="#status" title="Open the status page"><span>Uptime <b id="up">...</b></span></a><a class="elink" href="#admin">Edit</a></div>
@@ -224,7 +236,6 @@ let WEEKS = [
 
 const PAGES = [   // top bar buttons; "more" ones live in the More menu
   { id: "home",  label: "Home" },
-  { id: "weeks", label: "All Weeks" },
   { id: "timeline", label: "Timeline" },
   { id: "goals", label: "Goals" },
   { id: "week-latest", label: "Latest Week" },
@@ -446,7 +457,7 @@ function whatChangedHtml() {
   const row = e => { const w = byId.get(String(e.w)), n = e.n || 0;
     const [ic, tx] = e.k === "new" ? ["🆕", `<b>${esc(w.title)}</b> was added`] : e.k === "done" ? ["✅", `<b>${esc(w.title)}</b>: ${n} task${n === 1 ? "" : "s"} completed${(e.names || []).length ? " · " + esc(e.names.join(", ")) : ""}`] : ["✏️", `<b>${esc(w.title)}</b> updated`];
     return `<a class="al" href="#week-${esc(w.id)}" style="text-decoration:none;color:inherit"><span>${ic} ${tx}</span><span class="muted" title="${abs(e.t)}">${rel(e.t)}</span></a>`; };
-  return `<div class="card"><div class="row" style="margin-bottom:10px"><b>What changed</b><span class="muted noprint">Follow: <a class="elink" href="/feed.xml">Atom</a> · <a class="elink" href="/rss.xml">RSS</a></span></div>${ev.map(row).join("")}</div>`;
+  return `<div class="card"><div class="row" style="margin-bottom:10px"><b>What changed</b></div>${ev.map(row).join("")}</div>`;
 }
 
 /* ---------- goals ---------- */
@@ -486,7 +497,7 @@ const reflHtml = w => { const r = Array.isArray(w.reflect) ? w.reflect : [], l =
 const CH = [["clap", "👏", "Applaud"], ["fire", "🔥", "Fire"], ["heart", "❤️", "Love"], ["party", "🎉", "Celebrate"]];
 let mine = {}; try { mine = JSON.parse(localStorage.getItem("cheered") || "{}"); } catch (e) {}
 const cheerSum = id => Object.values(CHEERS[id] || {}).reduce((a, b) => a + b, 0);
-const cheerHtml = id => `<div class="cheers noprint" role="group" aria-label="Send a cheer">${CH.map(([k, em, l]) => { const n = (CHEERS[id] || {})[k] || 0, m = mine[id + ":" + k];
+const cheerHtml = id => SITE.cheersOff ? "" : `<div class="cheers noprint" role="group" aria-label="Send a cheer">${CH.map(([k, em, l]) => { const n = (CHEERS[id] || {})[k] || 0, m = mine[id + ":" + k];
   return `<button class="cheer ${m ? "mine" : ""}" type="button" data-v="cheer" data-w="${esc(id)}" data-e="${k}" title="${l}" aria-label="${l}, ${n} so far"><span>${em}</span><b>${n || ""}</b></button>`; }).join("")}</div>`;
 async function loadCheers() { try { const r = await fetch("/api/cheer"); if (!r.ok) return; const j = await r.json(); if (JSON.stringify(j) !== JSON.stringify(CHEERS)) { CHEERS = j; if (/^#week-/.test(location.hash) || !location.hash || location.hash === "#home") render(true); } } catch (e) {} }
 async function sendCheer(w, e) {
@@ -543,11 +554,14 @@ const skeleton = () => `<div class="sk" style="margin:50px auto 24px;width:min(4
 const latestId = () => (([...WEEKS].reverse().find(w => !w.archived) || WEEKS[WEEKS.length - 1]) || {}).id;
 function render(live) {
   let h = location.hash.slice(1) || "home";
+  if (h === "weeks") h = "timeline";   // old All Weeks links
+  if (SITE["hide_" + h]) h = "home";
+  document.querySelectorAll('footer.site a[href^="#"]').forEach(a => a.hidden = !!SITE["hide_" + a.hash.slice(1)]);
   if (h === "week-latest") h = "week-" + latestId();
   document.body.classList.toggle("isadm", h === "admin"); $("app").classList.toggle("wide", h === "admin");
   const link = p => { const on = p.id === h || (p.id === "week-latest" && h === "week-" + latestId()); return `<a class="btn ${on ? "on" : ""}" href="#${p.id}" ${on ? 'aria-current="page"' : ""}>${esc(p.label)}</a>`; };
-  const more = PAGES.filter(p => p.more);
-  $("nav").innerHTML = PAGES.filter(p => !p.more).map(link).join("") + (more.length ? `<details class="more"><summary class="btn ${more.some(p => p.id === h) ? "on" : ""}">More ▾</summary><div>${more.map(link).join("")}</div></details>` : "");
+  const more = PAGES.filter(p => p.more && !SITE["hide_" + p.id]);
+  $("nav").innerHTML = PAGES.filter(p => !p.more && !SITE["hide_" + p.id]).map(link).join("") + (more.length ? `<details class="more"><summary class="btn ${more.some(p => p.id === h) ? "on" : ""}">More ▾</summary><div>${more.map(link).join("")}</div></details>` : "");
   accent(h === "admin" && draft ? draft.SITE.accent : SITE.accent);
   if (h === "admin") return admin();
   if (!dataReady && !loadErr && h !== "contact") { $("app").innerHTML = `<div role="status" aria-busy="true" aria-label="Loading">${skeleton()}</div>`; return; }
@@ -568,8 +582,6 @@ function render(live) {
     html = `<div class="status"><span class="dot"></span><b>Weekly Progress</b>${bar(avg(cur))}<span class="pct">${avg(cur)}%</span></div>
       <div class="hero"><h1>${esc(SITE.title)}</h1><p>${esc(SITE.tagline)}</p></div>
       ${searchBox()}${overallHtml()}${statsHtml()}${whatChangedHtml()}${histHtml()}${weekCards}`;
-  } else if (h === "weeks") {
-    html = `<h2>All Weeks</h2>${searchBox()}${weekCards}`;
   } else if (h === "goals") {
     html = goalsHtml();
   } else if (h === "changelog") {
@@ -594,7 +606,7 @@ function render(live) {
     if (w) document.title = `${w.title} · ${SITE.title || "Tracker"}`;
     const gl = t => t.goal && goalName(t.goal) ? `<a class="tag" href="#goals" title="Goal">🎯 ${esc(goalName(t.goal))}</a>` : "", rc = t => t.recl ? `<span class="tag">🔁 ${esc(t.recl)}</span>` : "";
     html = !w ? `<h2>Page not found</h2><a class="btn" href="#home">Back home</a>` : `
-      <div class="row noprint"><a class="btn" href="#weeks">&larr; All weeks</a><span class="acts"><button class="btn sm2" data-v="share" data-id="${esc(w.id)}">🔗 Share</button><button class="btn sm2" data-v="copyweek" data-id="${esc(w.id)}">📋 Copy as text</button><button class="btn sm2" data-v="print">🖨 Print</button></span></div>
+      <div class="row noprint"><a class="btn" href="#timeline">&larr; Timeline</a><span class="acts"><button class="btn sm2" data-v="share" data-id="${esc(w.id)}">🔗 Share</button><button class="btn sm2" data-v="copyweek" data-id="${esc(w.id)}">📋 Copy as text</button><button class="btn sm2" data-v="print">🖨 Print</button></span></div>
       <h2 style="margin-top:18px">${esc(w.title)}</h2>
       <div class="muted" style="margin-bottom:14px">${esc(w.dates)}${w.updated ? " · " + upd(w.updated, 1) : ""}</div>
       <div class="status" style="margin-bottom:18px"><b>Overall</b>${bar(avg(w))}<span class="pct">${avg(w)}%</span></div>
@@ -605,6 +617,7 @@ function render(live) {
   const app = $("app"), y = scrollY;
   if (!live) { app.style.animation = "none"; app.offsetHeight; app.style.animation = ""; }
   app.innerHTML = html; app.removeAttribute("data-pre");
+  if (SITE.bannerOn && SITE.banner) app.insertAdjacentHTML("afterbegin", `<div class="card" role="status" style="border-color:var(--accent);text-align:center">📣 ${esc(SITE.banner)}</div>`);
   if (h === "contact") bindContact();
   bindSearch();
   if (live) { app.style.animation = "none"; app.querySelectorAll("[data-w]").forEach(el => el.style.width = el.dataset.w + "%"); scrollTo(0, y); return; }
@@ -645,7 +658,7 @@ function tick() {
 }
 
 let pw = sessionStorage.getItem("pw") || "", draft = null, offMsg = "", dirty = false, saving = false, loaded = false, siteOn = null, loadErr = null, vers = null;
-const adm = { tab: "dash", wk: 0, f: "all", q: "" };
+const adm = { tab: "quick", wk: 0, f: "all", q: "" };
 const MUT = ["addw","delw","addt","delt","tup","tdown","setp","up","down","arch","delimg","clr","acc","accreset","dupw","dupt","alldone","duplast","addrec","tplsave","tpldel","addgoal","delgoal","addrecur","delrecur","logdef","addrm","delrm","addcl","delcl"];
 let chk = null, hist = [], lastSnap = 0;
 const snap = f => { if (!draft) return; if (f || Date.now() - lastSnap > 1500) { hist.push(JSON.stringify(draft)); if (hist.length > 60) hist.shift(); } lastSnap = Date.now(); };
@@ -780,8 +793,25 @@ const logPane = () => { const L = draft.LOG;
   <div class="card"><div class="row"><div><h3>Changelog</h3></div><button class="btn sm2 on" data-a="addcl">+ Add entry</button></div>
   ${L.changelog.length ? L.changelog.map((c, i) => `<div class="trow"><div class="t1" style="grid-template-columns:150px 1fr auto"><input type="date" data-p="LOG.changelog.${i}.date" value="${esc(c.date || "")}"><input data-p="LOG.changelog.${i}.title" value="${esc(c.title || "")}" placeholder="Title"><span class="tbt"><button class="btn sm2" data-a="delcl" data-i="${i}">✕</button></span></div><textarea data-p="LOG.changelog.${i}.items" placeholder="- What changed (Markdown list)">${esc(c.items || "")}</textarea></div>`).join("") : `<div class="empty">Empty.</div>`}</div>`; };
 
+function quickPane() {
+  const D = draft; if (!D.WEEKS.length) return `<div class="card"><div class="empty">No weeks yet.</div><button class="btn sm2 on" data-a="addw">+ Add week</button></div>`;
+  let i = D.WEEKS.findIndex(w => String(w.id) === String(adm.qw ?? D.SITE.currentWeek)); if (i < 0) i = D.WEEKS.length - 1;
+  const w = D.WEEKS[i];
+  return `<div class="qw">${D.WEEKS.map((x, k) => ({ x, k })).reverse().map(({ x, k }) => `<button class="btn sm2 ${k === i ? "on" : ""}" data-a="qwk" data-k="${esc(x.id)}">${esc(x.title)}</button>`).join("")}</div>
+  ${(w.tasks || []).map((t, j) => { const p = `WEEKS.${i}.tasks.${j}.progress`; return `<div class="card qt"><b>${esc(t.name || "Untitled task")}</b><div class="row2"><input type="range" min="0" max="100" step="5" data-p="${p}" value="${+t.progress || 0}"><input class="pn" type="number" min="0" max="100" data-p="${p}" value="${+t.progress || 0}"></div><div class="row2"><button class="btn sm2" data-a="bump" data-i="${i}" data-j="${j}">+25%</button><button class="btn sm2" data-a="setp" data-i="${i}" data-j="${j}">✓ Done</button></div></div>`; }).join("") || `<div class="card"><div class="empty">No tasks in this week yet.</div></div>`}
+  <div class="card qt"><div class="row2"><input id="qnew" placeholder="New task name" maxlength="120" style="flex:1;min-width:0;margin:0"><button class="btn sm2 on" data-a="qadd" data-i="${i}">Add</button></div></div>`;
+}
+function featPane() {
+  const S = draft.SITE, chk = (k, l) => `<label class="chk2" style="display:flex;margin:10px 0"><input type="checkbox" data-p="SITE.${k}" ${S[k] ? "checked" : ""}> ${l}</label>`;
+  const when = (k, l) => { const d = S[k] ? new Date(S[k] - new Date(S[k]).getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : ""; return `<div class="fld"><label>${l}</label><input type="datetime-local" data-ms="${k}" value="${d}"></div>`; };
+  return `<div class="card"><h3>Hide sections</h3>${[["timeline", "Timeline"], ["goals", "Goals"], ["changelog", "Changelog"], ["status", "Status"], ["contact", "Ask me (contact form)"], ["about", "About"]].map(([k, l]) => chk("hide_" + k, "Hide " + l)).join("")}${chk("cheersOff", "Turn off cheers")}</div>
+  <div class="card"><h3>Announcement banner</h3>${chk("bannerOn", "Show the banner")}${fld("Message", "SITE.banner", S.banner || "", { ph: "Week 5 is now live!" })}</div>
+  <div class="card"><h3>Scheduled maintenance</h3>${when("maintFrom", "Starts")}${when("maintTo", "Ends")}${fld("Message (optional)", "SITE.maintMsg", S.maintMsg || "")}<small class="muted">Uses your device's time. Clear either box to cancel. Save &amp; publish to set it.</small></div>`;
+}
 function pane() {
+  if (adm.tab === "feat") return featPane();
   const D = draft, S = D.SITE;
+  if (adm.tab === "quick") return quickPane();
   if (adm.tab === "dash") return dash();
   if (adm.tab === "goals") return goalsPane();
   if (adm.tab === "plan") return planPane();
@@ -804,7 +834,7 @@ function pane() {
     <div class="card"><h3 style="margin-bottom:6px">Backup &amp; restore</h3><p class="muted" style="margin-bottom:10px">Download all settings, weeks and tasks. Restoring loads a file into your draft; nothing goes live until you Save &amp; publish.</p><div class="drop"><button class="btn sm2" data-a="export">⬇ Download backup</button><button class="btn sm2" data-a="dbk">📤 Send backup to Discord</button><input type="file" accept="application/json" data-imp="1"></div>
     <p class="muted" style="margin-top:10px">If <code>DISCORD_WEBHOOK</code> is set, a backup file is also posted there automatically when you save (at most once every 5 minutes). Use a private channel.</p>
     <div style="margin-top:16px"><h4 style="margin-bottom:6px">Saved versions</h4><p class="muted" style="margin-bottom:10px">The last 10 previous versions are kept automatically on the server every time you Save &amp; publish.</p>${vers === null ? `<button class="btn sm2" data-a="vload">Show saved versions</button>` : vers.length ? vers.map((v, n) => `<div class="al"><span>${new Date(v.t).toLocaleString()} · ${v.weeks} weeks</span><button class="btn sm2" data-a="vrest" data-i="${n}">Restore</button></div>`).join("") : `<div class="empty">No older versions yet.</div>`}</div></div>
-    <div class="card"><h3 style="margin-bottom:10px">Follow &amp; share</h3><p class="muted" style="margin-bottom:10px">Feeds: <a class="elink" href="/feed.xml" target="_blank">/feed.xml</a> (Atom) · <a class="elink" href="/rss.xml" target="_blank">/rss.xml</a> (RSS). Every week has a share link like <code>/w/1</code> with its own preview image.</p><button class="btn sm2" data-a="sumnow">📊 Post the weekly summary to Discord now</button></div>
+    <div class="card"><h3 style="margin-bottom:10px">Share</h3><p class="muted" style="margin-bottom:10px">Every week has a share link like <code>/w/1</code> with its own preview image.</p><button class="btn sm2" data-a="sumnow">📊 Post the weekly summary to Discord now</button></div>
     <div class="card"><h3 style="margin-bottom:10px">System checks</h3>${checks()}</div>
     <div class="card"><h3 style="margin-bottom:6px">Discord commands</h3><p class="muted" style="margin-bottom:10px">Only needed once, or after the commands change (this update adds <code>/summary</code> and a <code>minutes</code> option on <code>/site</code>).</p><button class="btn sm2" data-a="regcmds">Register Discord commands</button></div>`;
 }
@@ -845,7 +875,7 @@ function admin() {
   if (!chk) loadChk();
   if (siteOn === null) fetch("/api/site").then(r => r.json()).then(j => { siteOn = j.on; if (["ctl", "dash"].includes(adm.tab) && draft) admin(); }).catch(() => {});
   adm.wk = Math.max(0, Math.min(adm.wk, draft.WEEKS.length - 1));
-  const tabs = [["dash", "Dashboard"], ["weeks", "Weeks"], ["goals", "Goals"], ["plan", "Templates & habits"], ["log", "Changelog"], ["site", "Site & About"], ["look", "Appearance"], ["ctl", "Controls"]];
+  const tabs = [["quick", "Quick update"], ["dash", "Dashboard"], ["weeks", "Weeks"], ["goals", "Goals"], ["plan", "Templates & habits"], ["log", "Changelog"], ["site", "Site & About"], ["look", "Appearance"], ["ctl", "Controls"], ["feat", "Site controls"]];
   app.innerHTML = `<div class="ed adm"><div class="admtop"><div><h2>Admin</h2><span class="pill" id="dpill">All changes saved</span></div><div class="admact"><button class="btn sm2" data-a="undo" title="Undo (Ctrl+Z)">↶ Undo</button><a class="btn sm2" href="#home">View site</a><button class="btn sm2" data-a="out">Log out</button></div></div>
     <div class="tabs">${tabs.map(([k, l]) => `<button class="${adm.tab === k ? "on" : ""}" data-a="tab" data-k="${k}">${l}</button>`).join("")}</div>${pane()}</div>
     <div class="savebar" id="savebar"><span>You have unsaved changes</span><button class="btn sm2" data-a="discard">Discard</button><button class="btn sm2 on" data-a="save">Save &amp; publish</button></div>`;
@@ -854,6 +884,7 @@ function admin() {
 
 document.addEventListener("input", e => {
   if (e.target.id === "offmsg") offMsg = e.target.value;
+  if (e.target.dataset.ms && draft) { const ms = new Date(e.target.value).getTime(); snap(true); draft.SITE[e.target.dataset.ms] = Number.isFinite(ms) ? ms : 0; markDirty(); return; }
   if (e.target.dataset.off != null) { const ms = new Date(e.target.value).getTime(); offUntil = Number.isFinite(ms) ? ms : 0; return; }
   if (e.target.dataset.dt != null && draft) { const w = draft.WEEKS[+e.target.dataset.dt], ms = new Date(e.target.value).getTime(); snap(); if (Number.isFinite(ms)) w.publishAt = ms; else delete w.publishAt; markDirty(); return; }
   if (e.target.dataset.vis != null && draft) { const w = draft.WEEKS[+e.target.dataset.vis], v = e.target.value; snap(true);
@@ -894,7 +925,10 @@ document.addEventListener("click", async e => {
   const el = e.target.closest("[data-a]"); if (!el || !draft) return;
   const a = el.dataset.a, i = +el.dataset.i, j = +el.dataset.j, D = draft, W = D.WEEKS[i], mv = (arr, n, d) => { if (n + d >= 0 && n + d < arr.length) [arr[n], arr[n + d]] = [arr[n + d], arr[n]]; };
   if (MUT.includes(a)) snap(true);
-  if (a === "tab") adm.tab = el.dataset.k;
+  if (a === "qwk") adm.qw = el.dataset.k;
+  else if (a === "bump") { snap(true); const t = W.tasks[j]; t.progress = Math.min(100, (+t.progress || 0) + 25); delete t.status; markDirty(); }
+  else if (a === "qadd") { const name = $("qnew").value.trim(); if (!name) return toast("Type a task name first."); snap(true); (W.tasks || (W.tasks = [])).push({ name, progress: 0 }); markDirty(); }
+  else if (a === "tab") adm.tab = el.dataset.k;
   else if (a === "selw") { adm.wk = i; if (el.dataset.go) adm.tab = el.dataset.go; }
   else if (a === "flt") adm.f = el.dataset.k;
   else if (a === "recheck") { loadChk(); return toast("Re-running checks…"); }
