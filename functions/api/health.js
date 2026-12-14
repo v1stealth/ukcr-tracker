@@ -6,5 +6,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
   if (!env.ADMIN_PASSWORD) return new Response("PROBLEM: the ADMIN_PASSWORD variable is missing", { status: 500 });
   try { await env.TRACKER.get("data"); } catch { return new Response("PROBLEM: storage error", { status: 500 }); }
   try { waitUntil(runTick(env, siteOrigin(env, request))); } catch {}
+  // Report "down" during maintenance so UptimeRobot records it. Scheduled publishing above still runs.
+  if ((await env.TRACKER.get("site:on")) === "0") return new Response("Down for maintenance", { status: 503, headers: { "cache-control": "no-store" } });
   return new Response("ok", { headers: { "cache-control": "no-store" } });
 }
