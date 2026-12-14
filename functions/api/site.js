@@ -1,3 +1,4 @@
+import { logAdmin } from "../_lib/session.js";
 // GET: is the site on (plus the maintenance message and "back at" time)?
 // POST {on:true|false, message?, until? (ms timestamp), minutes?} (admin password): turn it on/off.
 import { checkAdmin, authMsg, scheduledOff } from "../_lib/shared.js";
@@ -23,5 +24,6 @@ export async function onRequestPost({ request, env }) {
   if (on) await env.TRACKER.delete("site:since"); else if (!(await env.TRACKER.get("site:since"))) await env.TRACKER.put("site:since", String(now));
   if (env.DISCORD_WEBHOOK) await fetch(env.DISCORD_WEBHOOK, { method: "POST", headers: { "content-type": "application/json" },
     body: JSON.stringify({ content: on ? "✅ Site turned **ON** (admin panel)" : "🛑 Site turned **OFF** (admin panel)" + (msg ? `\nMessage: ${msg}` : "") + (back ? `\nBack at: <t:${Math.floor(back / 1000)}:f>` : ""), allowed_mentions: { parse: [] } }) }).catch(() => {});
+  await logAdmin(env, request, on ? "Turned site on" : "Turned site off");
   return Response.json({ on, message: msg, until: back });
 }
