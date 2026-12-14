@@ -170,12 +170,10 @@ footer.site{max-width:980px;margin:0 auto;padding:0 22px 24px;display:flex;gap:1
 :root[data-motion=reduce] *,:root[data-motion=reduce] *::before,:root[data-motion=reduce] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 /* admin refresh */
 .adm .card{border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.14)}
-.adm .tabs{position:sticky;top:0;z-index:6;background:var(--bg,#0f1117);border:0;padding:8px 0}
-.adm .tabs button{border:1px solid var(--line);border-radius:999px;padding:9px 15px}
+.adm .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;border:0;overflow:visible}
+.adm .tabs button{border:1px solid var(--line);border-radius:12px;padding:12px 8px;white-space:normal}
 .adm .tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .adm input,.adm select,.adm textarea{border-radius:10px}
-.qt .row2{display:flex;gap:10px;align-items:center;margin-top:8px}.qt input[type=range]{flex:1;height:32px;accent-color:var(--accent)}
-.qw{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}.qw .btn{white-space:nowrap}
 @media (max-width:640px){
 .adm input,.adm select,.adm textarea{font-size:16px;max-width:100%}
 .adm .btn{min-height:42px}
@@ -659,7 +657,7 @@ function tick() {
 }
 
 let pw = sessionStorage.getItem("pw") || "", draft = null, offMsg = "", dirty = false, saving = false, loaded = false, siteOn = null, loadErr = null, vers = null;
-const adm = { tab: "quick", wk: 0, f: "all", q: "" };
+const adm = { tab: "dash", wk: 0, f: "all", q: "" };
 const MUT = ["addw","delw","addt","delt","tup","tdown","setp","up","down","arch","delimg","clr","acc","accreset","dupw","dupt","alldone","duplast","addrec","tplsave","tpldel","addgoal","delgoal","addrecur","delrecur","logdef","addrm","delrm","addcl","delcl"];
 let chk = null, hist = [], lastSnap = 0;
 const snap = f => { if (!draft) return; if (f || Date.now() - lastSnap > 1500) { hist.push(JSON.stringify(draft)); if (hist.length > 60) hist.shift(); } lastSnap = Date.now(); };
@@ -694,7 +692,7 @@ function dash() {
   W.forEach((w, i) => { const v = visOf(w); if (v === "draft") al.push(["📝", `${esc(w.title)} is a draft (hidden from visitors)`, go(i)]); else if (v === "sched") al.push(["🕒", `${esc(w.title)} goes live ${esc(new Date(w.publishAt).toLocaleString())}`, go(i)]); });
   const recent = W.map((w, i) => ({ w, i })).filter(x => x.w.updated).sort((a, b) => b.w.updated - a.w.updated).slice(0, 5);
   return `<div class="stats"><div class="stat"><b>${o}%</b><small>Overall</small></div><div class="stat"><b>${n("done")}/${tasks.length}</b><small>Tasks done</small></div><div class="stat"><b>${n("progress")}</b><small>In progress</small></div><div class="stat"><b>${n("blocked")}</b><small>Blocked</small></div><div class="stat"><b>${W.filter(w => !w.archived).length}</b><small>Current weeks</small></div></div>
-  <div class="card"><h3 style="margin-bottom:10px">Quick actions</h3><div class="acts"><button class="btn sm2 on" data-a="addw">+ New week</button><button class="btn sm2" data-a="duplast">⧉ Duplicate last week</button><button class="btn sm2" data-a="export">⬇ Backup (JSON)</button>${siteOn === false ? `<button class="btn sm2 on" data-a="siteon">Turn site ON</button>` : `<button class="btn sm2" data-a="siteoff">Turn site OFF</button>`}<a class="btn sm2" href="#home">View site</a></div></div>
+  <div class="card"><h3 style="margin-bottom:10px">Quick actions</h3><div class="acts"><button class="btn sm2 on" data-a="addw">+ New week</button><button class="btn sm2" data-a="duplast">⧉ Duplicate last week</button><button class="btn sm2" data-a="carry">↪ Carry over unfinished</button><button class="btn sm2" data-a="export">⬇ Backup (JSON)</button>${siteOn === false ? `<button class="btn sm2 on" data-a="siteon">Turn site ON</button>` : `<button class="btn sm2" data-a="siteoff">Turn site OFF</button>`}<a class="btn sm2" href="#home">View site</a></div></div>
   <div class="two"><div class="card"><h3 style="margin-bottom:10px">Needs attention</h3>${al.length ? al.map(([ic, tx, at]) => `<div class="al"><span>${ic} ${tx}</span><button class="btn sm2" ${at}>Open</button></div>`).join("") : `<div class="empty">All clear 🎉</div>`}</div>
   <div class="card"><h3 style="margin-bottom:10px">System checks</h3>${checks()}</div></div>
   <div class="card"><h3 style="margin-bottom:10px">Recently edited</h3>${recent.length ? recent.map(({ w, i }) => `<div class="al"><span>${esc(w.title)} · ${avg(w)}%</span><span class="muted">${rel(w.updated)}</span><button class="btn sm2" ${go(i)}>Edit</button></div>`).join("") : `<div class="empty">Nothing edited yet.</div>`}</div>`;
@@ -799,13 +797,9 @@ const logPane = () => { const L = draft.LOG;
   <div class="card"><div class="row"><div><h3>Changelog</h3></div><button class="btn sm2 on" data-a="addcl">+ Add entry</button></div>
   ${L.changelog.length ? L.changelog.map((c, i) => `<div class="trow"><div class="t1" style="grid-template-columns:150px 1fr auto"><input type="date" data-p="LOG.changelog.${i}.date" value="${esc(c.date || "")}"><input data-p="LOG.changelog.${i}.title" value="${esc(c.title || "")}" placeholder="Title"><span class="tbt"><button class="btn sm2" data-a="delcl" data-i="${i}">✕</button></span></div><textarea data-p="LOG.changelog.${i}.items" placeholder="- What changed (Markdown list)">${esc(c.items || "")}</textarea></div>`).join("") : `<div class="empty">Empty.</div>`}</div>`; };
 
-function quickPane() {
-  const D = draft; if (!D.WEEKS.length) return `<div class="card"><div class="empty">No weeks yet.</div><button class="btn sm2 on" data-a="addw">+ Add week</button></div>`;
-  let i = D.WEEKS.findIndex(w => String(w.id) === String(adm.qw ?? D.SITE.currentWeek)); if (i < 0) i = D.WEEKS.length - 1;
-  const w = D.WEEKS[i];
-  return `<div class="qw">${D.WEEKS.map((x, k) => ({ x, k })).reverse().map(({ x, k }) => `<button class="btn sm2 ${k === i ? "on" : ""}" data-a="qwk" data-k="${esc(x.id)}">${esc(x.title)}</button>`).join("")}</div>
-  ${(w.tasks || []).map((t, j) => { const p = `WEEKS.${i}.tasks.${j}.progress`; return `<div class="card qt"><b>${esc(t.name || "Untitled task")}</b><div class="row2"><input type="range" min="0" max="100" step="5" data-p="${p}" value="${+t.progress || 0}"><input class="pn" type="number" min="0" max="100" data-p="${p}" value="${+t.progress || 0}"></div><div class="row2"><button class="btn sm2" data-a="bump" data-i="${i}" data-j="${j}">+25%</button><button class="btn sm2" data-a="setp" data-i="${i}" data-j="${j}">✓ Done</button></div></div>`; }).join("") || `<div class="card"><div class="empty">No tasks in this week yet.</div></div>`}
-  <div class="card qt"><div class="row2"><input id="qnew" placeholder="New task name" maxlength="120" style="flex:1;min-width:0;margin:0"><button class="btn sm2 on" data-a="qadd" data-i="${i}">Add</button></div></div>`;
+async function loadAudit() {
+  const r = await fetch("/api/log", { headers: { "x-admin-password": pw }, cache: "no-store" }).catch(() => null), list = r && r.ok ? await r.json() : null, el = $("audit");
+  if (el) el.innerHTML = !list ? "Couldn’t load the activity log." : list.map(x => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(x.action)}</b><div class="muted">${new Date(x.t).toLocaleString("en-GB")} · ${esc(x.who)}</div></div>`).join("") || "Nothing logged yet.";
 }
 function featPane() {
   const S = draft.SITE, chk = (k, l) => `<label class="chk2" style="display:flex;margin:10px 0"><input type="checkbox" data-p="SITE.${k}" ${S[k] ? "checked" : ""}> ${l}</label>`;
@@ -816,8 +810,8 @@ function featPane() {
 }
 function pane() {
   if (adm.tab === "feat") return featPane();
+  if (adm.tab === "audit") { loadAudit(); return `<div class="card" id="audit">Loading…</div>`; }
   const D = draft, S = D.SITE;
-  if (adm.tab === "quick") return quickPane();
   if (adm.tab === "dash") return dash();
   if (adm.tab === "goals") return goalsPane();
   if (adm.tab === "plan") return planPane();
@@ -866,7 +860,7 @@ function admin() {
   const app = $("app"), y = scrollY;
   if (!loaded) { app.innerHTML = `<p class="muted" style="text-align:center;margin-top:60px">Loading…</p>`; return; }
   if (!pw) {
-    app.innerHTML = `<form class="card ed" id="lf" style="max-width:380px;margin:60px auto"><h2>Edit login</h2><div class="fld"><label>Password</label><input id="pw" type="password" autofocus></div><button class="btn on" type="submit">Log in</button><span class="muted msg" id="m"></span></form>`;
+    app.innerHTML = `<form class="card ed" id="lf" style="max-width:380px;margin:60px auto"><h2>Edit login</h2><div class="fld"><label>Password</label><input id="pw" type="password" autofocus></div><button class="btn on" type="submit">Log in</button><span class="muted msg" id="m"></span><p><a class="btn" href="/api/auth/login">Log in with Discord</a></p></form>`;
     $("lf").onsubmit = async e => {
       e.preventDefault(); const p = $("pw").value; $("m").textContent = "Checking...";
       const r = await post({ check: true }, p).catch(() => null);
@@ -881,7 +875,7 @@ function admin() {
   if (!chk) loadChk();
   if (siteOn === null) fetch("/api/site").then(r => r.json()).then(j => { siteOn = j.on; if (["ctl", "dash"].includes(adm.tab) && draft) admin(); }).catch(() => {});
   adm.wk = Math.max(0, Math.min(adm.wk, draft.WEEKS.length - 1));
-  const tabs = [["quick", "Quick update"], ["dash", "Dashboard"], ["weeks", "Weeks"], ["goals", "Goals"], ["plan", "Templates & habits"], ["log", "Changelog"], ["site", "Site & About"], ["look", "Appearance"], ["ctl", "Controls"], ["feat", "Site controls"]];
+  const tabs = [["dash", "Dashboard"], ["weeks", "Weeks"], ["goals", "Goals"], ["plan", "Templates & habits"], ["log", "Changelog"], ["site", "Site & About"], ["look", "Appearance"], ["ctl", "Controls"], ["feat", "Site controls"], ["audit", "Activity"]];
   app.innerHTML = `<div class="ed adm"><div class="admtop"><div><h2>Admin</h2><span class="pill" id="dpill">All changes saved</span></div><div class="admact"><button class="btn sm2" data-a="undo" title="Undo (Ctrl+Z)">↶ Undo</button><a class="btn sm2" href="#home">View site</a><button class="btn sm2" data-a="out">Log out</button></div></div>
     <div class="tabs">${tabs.map(([k, l]) => `<button class="${adm.tab === k ? "on" : ""}" data-a="tab" data-k="${k}">${l}</button>`).join("")}</div>${pane()}</div>
     <div class="savebar" id="savebar"><span>You have unsaved changes</span><button class="btn sm2" data-a="discard">Discard</button><button class="btn sm2 on" data-a="save">Save &amp; publish</button></div>`;
@@ -931,10 +925,7 @@ document.addEventListener("click", async e => {
   const el = e.target.closest("[data-a]"); if (!el || !draft) return;
   const a = el.dataset.a, i = +el.dataset.i, j = +el.dataset.j, D = draft, W = D.WEEKS[i], mv = (arr, n, d) => { if (n + d >= 0 && n + d < arr.length) [arr[n], arr[n + d]] = [arr[n + d], arr[n]]; };
   if (MUT.includes(a)) snap(true);
-  if (a === "qwk") adm.qw = el.dataset.k;
-  else if (a === "bump") { snap(true); const t = W.tasks[j]; t.progress = Math.min(100, (+t.progress || 0) + 25); delete t.status; markDirty(); }
-  else if (a === "qadd") { const name = $("qnew").value.trim(); if (!name) return toast("Type a task name first."); snap(true); (W.tasks || (W.tasks = [])).push({ name, progress: 0 }); markDirty(); }
-  else if (a === "tab") adm.tab = el.dataset.k;
+  if (a === "tab") adm.tab = el.dataset.k;
   else if (a === "selw") { adm.wk = i; if (el.dataset.go) adm.tab = el.dataset.go; }
   else if (a === "flt") adm.f = el.dataset.k;
   else if (a === "recheck") { loadChk(); return toast("Re-running checks…"); }
@@ -944,6 +935,11 @@ document.addEventListener("click", async e => {
   else if (a === "dupt") W.tasks.splice(j + 1, 0, clone(W.tasks[j]));
   else if (a === "alldone") W.tasks.forEach(t => { t.progress = 100; delete t.status; });
   else if (a === "addw") { newWeek(D, {}); adm.wk = D.WEEKS.length - 1; adm.tab = "weeks"; }
+  else if (a === "carry") {
+    const left = ((D.WEEKS[D.WEEKS.length - 1] || {}).tasks || []).filter(t => stOf(t) !== "done");
+    if (!left.length) return toast("No unfinished tasks in the last week.");
+    snap(true); const w = newWeek(D, {}); w.tasks = JSON.parse(JSON.stringify(left)); adm.wk = D.WEEKS.length - 1; adm.tab = "weeks"; markDirty(); toast("Unfinished tasks copied into a new week.");
+  }
   else if (a === "duplast") {
     const src = [...D.WEEKS].sort((x, y) => { const rx = weekRange(x), ry = weekRange(y); return (ry ? ry[1] : 0) - (rx ? rx[1] : 0); })[0] || D.WEEKS[D.WEEKS.length - 1];
     if (!src) return toast("There is no week to copy yet.", "err");
