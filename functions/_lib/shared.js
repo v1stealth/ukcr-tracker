@@ -234,3 +234,13 @@ export async function runTick(env, origin, { force = false } = {}) {
     }
   } catch {}
 }
+
+/* ---------- scheduled maintenance (set in Admin > Site controls) ---------- */
+export async function scheduledOff(env) {
+  try {
+    const S = JSON.parse(await env.TRACKER.get("data")).SITE || {}, from = +S.maintFrom, to = +S.maintTo, now = Date.now();
+    if (!(from && to > from && now >= from && now < to)) return null;
+    if ((await env.TRACKER.get("site:skip")) === String(from)) return null;   // owner switched the site back on early
+    return { from, to, msg: String(S.maintMsg || "").slice(0, 200) };
+  } catch { return null; }
+}
