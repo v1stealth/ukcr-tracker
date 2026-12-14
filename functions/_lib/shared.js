@@ -1,3 +1,4 @@
+import { sessionId } from "./session.js";
 // Shared helpers for the Pages Functions. This file is NOT a route (it exports no onRequest handlers).
 
 export const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -63,7 +64,8 @@ export async function checkAdmin(request, env, { alert = false } = {}) {
   const fk = "fail:" + await hid(request, env);
   let fails = 0; try { fails = +(await env.TRACKER.get(fk)) || 0; } catch {}
   if (fails >= 8) return 429;
-  if (!env.ADMIN_PASSWORD || !safeEq(request.headers.get("x-admin-password"), env.ADMIN_PASSWORD)) {
+  const given = request.headers.get("x-admin-password");
+  if (!env.ADMIN_PASSWORD || (!safeEq(given, env.ADMIN_PASSWORD) && !(await sessionId(env, given)))) {
     try { await env.TRACKER.put(fk, String(fails + 1), { expirationTtl: 900 }); } catch {}
     if (alert) await hook(env, `🔐 Failed admin login (attempt ${fails + 1})`);
     return 401;
