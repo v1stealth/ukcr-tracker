@@ -1,3 +1,4 @@
+import { logAdmin } from "../_lib/session.js";
 import { CK, publicView, checkAdmin, authMsg, hook, getHist, saveData, sendBackup, runTick, siteOrigin, summaryPayload, announce } from "../_lib/shared.js";
 
 // Public GET: visitors only get LIVE weeks (no drafts, nothing scheduled for later). Cached ~5s at the edge.
@@ -40,5 +41,6 @@ export async function onRequestPost({ request, env, waitUntil }) {
   let prev = null; try { prev = JSON.parse(await env.TRACKER.get("data")); } catch {}
   const out = await saveData(env, prev, body, { waitUntil, origin });
   if (!out) return new Response("Bad data", { status: 400 });
+  await logAdmin(env, request, "Published changes");
   return Response.json(out, { headers: nostore });
 }
