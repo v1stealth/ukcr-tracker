@@ -3,6 +3,7 @@
 // Set them with /site off message:"Back at 6pm" minutes:30, or from the admin page.
 import { maintenancePage } from "./_lib/maintenance.js";
 import { publicView, overall, avg, stOf } from "./_lib/shared.js";
+import { wantsPage, feedPage } from "./_lib/feedpage.js";
 
 let cache = { t: 0, on: true, msg: "", until: 0, since: 0, progress: null };
 async function state(env) {
@@ -21,7 +22,7 @@ async function state(env) {
 
 export async function onRequest({ request, env, next }) {
   const s = await state(env);
-  if (s.on) return next();
+  if (s.on) return wantsPage(request) ? feedPage(env, request) : next();
   const path = new URL(request.url).pathname;
   if (["/api/site", "/api/discord", "/api/health"].includes(path)) return next();
   if (path.startsWith("/api/")) return new Response("Site is offline", { status: 503 });
