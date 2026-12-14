@@ -21,6 +21,7 @@ export async function onRequestPost({ request, env }) {
   if (!w || !EMO.includes(e)) return new Response("Bad request", { status: 400 });
   let d = null; try { d = JSON.parse(await env.TRACKER.get("data")); } catch {}
   if (!d || !(d.WEEKS || []).some(x => String(x.id) === w && isLive(x))) return new Response("No such week", { status: 404 });
+  if (d.SITE && d.SITE.cheersOff) return new Response("Cheers are turned off.", { status: 403 });
   const h = await hid(request, env, "cheer");
   try {
     if (await env.TRACKER.get(`rl:ch:${h}`)) return new Response("Slow down: try again in a minute.", { status: 429 });
