@@ -1,27 +1,23 @@
 // Site on/off switch. When the flag "site:on" is "0", visitors get a maintenance page (HTTP 503).
-// The optional "site:msg" value is shown on that page (set with /site off message:"Back at 6pm" or from the Edit page).
-let cache = { t: 0, on: true, msg: "" };
+// Optional values: "site:msg" (message), "site:until" (back-at time, ms) and "site:since" (when it went offline).
+// Set them with /site off message:"Back at 6pm" minutes:30, or from the admin page.
+import { maintenancePage } from "./_lib/maintenance.js";
+import { publicView, overall, avg, stOf } from "./_lib/shared.js";
+
+let cache = { t: 0, on: true, msg: "", until: 0, since: 0, progress: null };
 async function state(env) {
-  if (!env.TRACKER) return { on: true, msg: "" };
+  if (!env.TRACKER) return { on: true };
   if (Date.now() - cache.t < 5000) return cache;
   try {
-    const [v, m] = await Promise.all([env.TRACKER.get("site:on"), env.TRACKER.get("site:msg")]);
-    cache = { t: Date.now(), on: v !== "0", msg: m || "" };
+    const [v, m, u, s] = await Promise.all([env.TRACKER.get("site:on"), env.TRACKER.get("site:msg"), env.TRACKER.get("site:until"), env.TRACKER.get("site:since")]);
+    const on = v !== "0"; let progress = null, accent = "#5b8cff", title = "";
+    if (!on) { try { const d = JSON.parse(await env.TRACKER.get("data")), pv = publicView(d), W = pv.WEEKS, t = W.flatMap(w => w.tasks || []);   // a small progress snapshot to show while offline
+      const cur = W.find(w => String(w.id) === String(pv.SITE.currentWeek)) || W[W.length - 1]; accent = pv.SITE.accent || accent;
+      progress = { overall: overall(W), done: t.filter(x => stOf(x) === "done").length, total: t.length, title: cur ? cur.title : pv.SITE.title || "Progress" }; } catch {} }
+    cache = { t: Date.now(), on, msg: m || "", until: +u || 0, since: +s || 0, progress, accent };
   } catch {}
   return cache;
 }
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const page = msg => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Back soon</title>
-<style>:root{color-scheme:dark;--bg:#07090f;--text:#e8ecf5;--muted:#9aa4b8;--field:#0e1220;--line:#243051;--ok:#2ee6a0}
-@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f3f5fb;--text:#141a2b;--muted:#566077;--field:#fff;--line:#c9d1e4;--ok:#12b57f}}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;text-align:center;padding:20px}
-h1{margin:0 0 8px}p{color:var(--muted)}.why{color:var(--text);font-size:1.15rem;max-width:32ch;margin:14px auto 0;overflow-wrap:anywhere}details{margin-top:40px;color:var(--muted);font-size:.85rem}
-input,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--text)}button{cursor:pointer;border-color:var(--ok)}</style></head>
-<body><div><h1>We’ll be back soon</h1>${msg ? `<p class="why">${esc(msg)}</p>` : `<p>The site is temporarily offline.</p>`}
-<details><summary>Owner login</summary><p><input id="p" type="password" placeholder="Admin password"> <button id="b">Turn site on</button></p><p id="m"></p></details></div>
-<script>document.getElementById("b").onclick=async()=>{const m=document.getElementById("m");m.textContent="Working...";
-const r=await fetch("/api/site",{method:"POST",headers:{"content-type":"application/json","x-admin-password":document.getElementById("p").value},body:JSON.stringify({on:true})}).catch(()=>null);
-if(r&&r.ok){m.textContent="Site is back on. Reloading...";setTimeout(()=>location.reload(),6000)}else m.textContent=r?(r.status===401?"Wrong password.":"Error "+r.status):"Network error"}</script></body></html>`;
 
 export async function onRequest({ request, env, next }) {
   const s = await state(env);
@@ -29,5 +25,6 @@ export async function onRequest({ request, env, next }) {
   const path = new URL(request.url).pathname;
   if (["/api/site", "/api/discord", "/api/health"].includes(path)) return next();
   if (path.startsWith("/api/")) return new Response("Site is offline", { status: 503 });
-  return new Response(page(s.msg), { status: 503, headers: { "content-type": "text/html;charset=utf-8", "cache-control": "no-store", "retry-after": "3600" } });
+  const wait = s.until > Date.now() ? Math.max(60, Math.ceil((s.until - Date.now()) / 1000)) : 3600;
+  return new Response(maintenancePage(s), { status: 503, headers: { "content-type": "text/html;charset=utf-8", "cache-control": "no-store", "retry-after": String(wait) } });
 }
