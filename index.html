@@ -585,7 +585,7 @@ function render(live) {
   } else if (h === "goals") {
     html = goalsHtml();
   } else if (h === "changelog") {
-    html = logHtml();
+    html = logHtml() + `<h2>Latest site updates</h2><div class="card" id="gh">Loading…</div>`;
   } else if (h === "status") {
     html = statusHtml();
   } else if (h === "timeline") {
@@ -619,6 +619,7 @@ function render(live) {
   app.innerHTML = html; app.removeAttribute("data-pre");
   if (SITE.bannerOn && SITE.banner) app.insertAdjacentHTML("afterbegin", `<div class="card" role="status" style="border-color:var(--accent);text-align:center">📣 ${esc(SITE.banner)}</div>`);
   if (h === "contact") bindContact();
+  if (h === "changelog") loadChanges();
   bindSearch();
   if (live) { app.style.animation = "none"; app.querySelectorAll("[data-w]").forEach(el => el.style.width = el.dataset.w + "%"); scrollTo(0, y); return; }
   scrollTo(0, 0);
@@ -699,6 +700,11 @@ function dash() {
   <div class="card"><h3 style="margin-bottom:10px">Recently edited</h3>${recent.length ? recent.map(({ w, i }) => `<div class="al"><span>${esc(w.title)} · ${avg(w)}%</span><span class="muted">${rel(w.updated)}</span><button class="btn sm2" ${go(i)}>Edit</button></div>`).join("") : `<div class="empty">Nothing edited yet.</div>`}</div>`;
 }
 const post = (body, p) => fetch("/api/data", { method: "POST", headers: { "content-type": "application/json", "x-admin-password": p }, body: JSON.stringify(body) });
+async function loadChanges() {
+  let j = null; try { j = await (await fetch("/api/changes")).json(); } catch (e) {}
+  const el = $("gh"); if (!el) return;
+  el.innerHTML = j && j.ok && j.items.length ? j.items.map(c => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(c.msg.split("\n")[0])}</b><div class="muted" style="white-space:pre-line">${esc(c.msg.split("\n").slice(1).join("\n").trim())}</div><small class="muted">${new Date(c.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</small></div>`).join("") : "Updates can’t be loaded right now.";
+}
 function apply(d) { SITE = Object.assign({ discordId: SITE.discordId }, d.SITE); WEEKS = d.WEEKS; ABOUT = d.ABOUT || ""; UPD = d.updatedAt || 0; HIST = Array.isArray(d.HISTORY) ? d.HISTORY : []; GOALS = Array.isArray(d.GOALS) ? d.GOALS : []; ACTIVITY = Array.isArray(d.ACTIVITY) ? d.ACTIVITY : []; LOG = d.LOG || null; look(); discord(); }
 const clone = o => JSON.parse(JSON.stringify(o));
 
