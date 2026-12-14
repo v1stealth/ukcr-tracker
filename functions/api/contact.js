@@ -9,6 +9,8 @@ export async function onRequestPost({ request, env }) {
   if (origin && new URL(origin).host !== new URL(request.url).host) return new Response("Forbidden", { status: 403 });
 
   if (env.TRACKER) {
+    let off = false; try { off = !!JSON.parse(await env.TRACKER.get("data")).SITE.hide_contact; } catch {}
+    if (off) return new Response("The contact form is turned off.", { status: 403 });
     try {
       const key = "rl:contact:" + await hid(request, env, "contact");
       if (await env.TRACKER.get(key)) return new Response("Please wait a minute before sending another message.", { status: 429 });
