@@ -3,17 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Weekly Tracker</title>
-<meta name="description" content="My weekly progress tracker.">
+<title>UKCR Progress Tracker</title>
+<meta name="description" content="A weekly progress tracker: what I'm working on, week by week, with goals, streaks and updates you can follow.">
 <meta name="theme-color" content="#5b8cff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UKCR Tracker">
 <meta property="og:title" content="UKCR Progress Tracker">
 <meta property="og:description" content="What I'm working on, week by week.">
 <meta property="og:url" content="https://ukcr-tracker-site.pages.dev/">
-<meta property="og:image" content="https://ukcr-tracker-site.pages.dev/preview.png">
-<meta name="twitter:card" content="summary_large_image">  
-<script>try{var R=document.documentElement,T=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"),A=localStorage.getItem("accent");R.dataset.theme=T;if(/^#[0-9a-f]{6}$/i.test(A))R.style.setProperty("--accent",A)}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<meta property="og:image" content="https://ukcr-tracker-site.pages.dev/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!--SEO-->
+<link rel="alternate" type="application/atom+xml" title="Updates (Atom)" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Updates (RSS)" href="/rss.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%88%3C/text%3E%3C/svg%3E">
+<script>try{var R=document.documentElement,T=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"),A=localStorage.getItem("vacc")||localStorage.getItem("accent");R.dataset.theme=T;if(/^#[0-9a-f]{6}$/i.test(A))R.style.setProperty("--accent",A);var M=localStorage.getItem("motion");if(M==="reduce"||M==="full")R.dataset.motion=M}catch(e){document.documentElement.dataset.theme="dark"}
+var m=location.pathname.match(/^\/w\/([0-9a-z_-]+)/i);if(m&&!location.hash)history.replaceState(null,"","/#week-"+m[1])</script>
 <style>
 :root{color-scheme:dark;--text:#e8ecf5;--muted:#9aa4b8;--line:rgba(255,255,255,.13);--card:rgba(14,18,30,.62);--accent:#5b8cff;--green:#2ee6a0;
 --bg:#07090f;--fill:rgba(255,255,255,.06);--track:rgba(255,255,255,.1);--input:rgba(0,0,0,.35);--sheen:rgba(255,255,255,.28);--blob:.45;--blob3:.3;
@@ -140,7 +145,31 @@ main.wide{max-width:1180px}body.isadm .uptime{display:none}
 .al{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--fill)}
 .ed .seg{display:flex;margin-bottom:2px}.ed .seg .btn{flex:1;padding:6px 8px}
 .ed .stats{margin-bottom:14px}
-@media print{header,.uptime,.toast,#warn,.savebar,.noprint{display:none!important}body{background:#fff!important;color:#000!important}.card,.status{box-shadow:none!important;background:#fff!important;border:1px solid #bbb!important;break-inside:avoid}.muted{color:#444!important}main{max-width:none!important;padding:0!important}}
+@media print{header,.uptime,.toast,#warn,.savebar,.noprint,footer.site,.palette{display:none!important}body{background:#fff!important;color:#000!important}.card,.status{box-shadow:none!important;background:#fff!important;border:1px solid #bbb!important;break-inside:avoid}.muted{color:#444!important}main{max-width:none!important;padding:0!important}}
+/* ---- v2 additions ---- */
+.sk{position:relative;overflow:hidden;background:var(--fill);border-radius:12px}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,var(--sheen),transparent);animation:sheen 1.6s infinite;opacity:.5}
+details.more{position:relative}details.more>summary{list-style:none}details.more>summary::-webkit-details-marker{display:none}
+details.more>div{position:absolute;right:0;top:calc(100% + 8px);background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:160px;z-index:8}
+.palette{position:absolute;right:16px;top:calc(100% + 6px);z-index:9;background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:14px;padding:14px;width:min(290px,92vw)}
+.palette[hidden]{display:none}.palette .sw button{width:28px;height:28px}.chk2{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.9rem;cursor:pointer}
+header{position:sticky}
+.notes h3,.notes h4,.notes h5,.notes h6{margin:14px 0 8px}.notes ul,.notes ol{margin:0 0 12px 22px;line-height:1.65}.notes li.chk{list-style:none;margin-left:-20px}.notes li.chk.on{color:var(--muted);text-decoration:line-through}
+.notes blockquote{border-left:3px solid var(--accent);padding:2px 12px;margin:0 0 12px;color:var(--muted)}.notes code{background:var(--fill);padding:1px 6px;border-radius:6px;font-size:.9em}
+.notes pre{background:var(--input);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow:auto;margin:0 0 12px}.notes pre code{background:none;padding:0}.notes a{color:var(--accent)}.notes hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.cheers{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.cheer{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--fill);color:var(--text);border-radius:99px;padding:6px 14px;font:inherit;cursor:pointer;transition:transform .15s,border-color .2s}
+.cheer:hover{transform:translateY(-2px) scale(1.04);border-color:var(--accent)}.cheer.mine{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,transparent)}.cheer b{font-variant-numeric:tabular-nums;font-size:.85rem;min-width:.6em}
+.goalw{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.gt{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:5px 0;font-size:.92rem;flex-wrap:wrap}
+.rm{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:20px}.rm .card{margin:0}.rmi{padding:8px 0;border-top:1px solid var(--line)}.rmi:first-of-type{margin-top:8px}
+.days{display:flex;gap:3px;height:38px;margin:12px 0 6px}.days i{flex:1;border-radius:4px;min-width:3px}
+.dchip{display:block;font-size:.62rem;font-weight:600;background:color-mix(in srgb,#f5b942 28%,transparent);border:1px solid color-mix(in srgb,#f5b942 55%,transparent);border-radius:6px;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dchip.over{background:color-mix(in srgb,var(--st-block) 25%,transparent);border-color:var(--st-block)}.dchip.ok{opacity:.55;text-decoration:line-through}
+footer.site{max-width:980px;margin:0 auto;padding:0 22px 24px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:.85rem}footer.site a{color:var(--muted)}footer.site a:hover{color:var(--accent)}
+.uptime a.up{color:inherit;text-decoration:none}
+.ed .two3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:560px){.ed .two3{grid-template-columns:1fr}}
+.vis{display:inline-block;font-size:.68rem;padding:2px 8px;border-radius:99px;border:1px solid #f5b942;color:#f5b942;margin-left:6px}
+@media(prefers-reduced-motion:reduce){:root:not([data-motion=full]) *,:root:not([data-motion=full]) *::before,:root:not([data-motion=full]) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root[data-motion=reduce] *,:root[data-motion=reduce] *::before,:root[data-motion=reduce] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 </style>
 </head>
 <body>
@@ -149,13 +178,17 @@ main.wide{max-width:1180px}body.isadm .uptime{display:none}
   <div class="av"><div class="logo" id="logo"></div><span class="sd" id="sd"></span></div>
   <div class="dct" id="dct"></div>
   <nav id="nav"></nav>
+  <button class="btn tgl" id="pal" type="button" title="Appearance" aria-label="Appearance" aria-expanded="false">🎨</button>
   <button class="btn tgl" id="theme" type="button"></button>
+  <div class="palette" id="palp" hidden></div>
 </header>
-<main id="app"></main>
+<main id="app"><div role="status" aria-busy="true" aria-label="Loading"><div class="sk" style="margin:50px auto 24px;width:min(420px,70%);height:46px"></div><div class="sk" style="height:18px;width:min(300px,50%);margin:0 auto 34px"></div><div class="sk" style="height:150px;margin-bottom:14px;border-radius:16px"></div><div class="sk" style="height:96px;margin-bottom:14px;border-radius:16px"></div><div class="sk" style="height:96px;border-radius:16px"></div></div><noscript><p class="muted" style="text-align:center;margin-top:40px">This tracker needs JavaScript for its interactive parts. You can still follow updates through the <a href="/feed.xml">Atom feed</a> or <a href="/rss.xml">RSS feed</a>.</p></noscript></main>
+<footer class="site noprint"><a href="#changelog">Changelog</a><a href="#status">Status</a><a href="/feed.xml">Atom feed</a><a href="/rss.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></footer>
 <div class="toast" id="toast" role="status"></div>
 <div id="warn" hidden style="position:sticky;top:0;z-index:30;background:#b3261e;color:#fff;padding:10px 16px;text-align:center;font-size:.9rem;line-height:1.4"></div>
-<div class="uptime"><span class="dot"></span><span>Uptime <b id="up">...</b></span><a class="elink" href="#admin">Edit</a></div>
+<div class="uptime"><span class="dot"></span><a class="up" href="#status" title="Open the status page"><span>Uptime <b id="up">...</b></span></a><a class="elink" href="#admin">Edit</a></div>
 
+<!--BOOT-->
 <script>
 /* ============ EDIT THIS SECTION TO UPDATE YOUR SITE ============ */
 let SITE = {
@@ -166,6 +199,8 @@ let SITE = {
   launchDate: "2026-11-17T00:00:00",// uptime counts from here
   currentWeek: 2,                   // which week shows in the Weekly Progress bar
   accent: "#5b8cff",               // accent colour (can also be changed on the Edit page)
+  timezone: "Europe/London",         // used for the weekly Discord summary
+  summaryOn: false, summaryDay: 0, summaryHour: 18,   // weekly summary: day 0 = Sunday, hour in your timezone
   discordId: ""                     // your Discord user ID: shows your avatar + status in the top-left (can also be set in the Edit page)
 };
 
@@ -187,27 +222,73 @@ let WEEKS = [
     notes: "Add as much text as you like here.\nEdit it any time and re-upload the file." }
 ];
 
-const PAGES = [   // the 4 buttons in the top bar
+const PAGES = [   // top bar buttons; "more" ones live in the More menu
   { id: "home",  label: "Home" },
   { id: "weeks", label: "All Weeks" },
   { id: "timeline", label: "Timeline" },
+  { id: "goals", label: "Goals" },
   { id: "week-latest", label: "Latest Week" },
-  { id: "contact", label: "Ask me" },
-  { id: "about", label: "About" }
+  { id: "changelog", label: "Changelog", more: 1 },
+  { id: "status", label: "Status", more: 1 },
+  { id: "contact", label: "Ask me", more: 1 },
+  { id: "about", label: "About", more: 1 }
 ];
 let ABOUT = "Write about yourself or the project here.\nEach new line is a new paragraph.";
 /* ============ END OF EDIT SECTION ============ */
 
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const paras = t => t.split("\n").filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* MD-START (same renderer as functions/_lib/md.js) */
+function md(src) {
+  const E = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const inline = s => {
+    let t = E(s); const codes = [];
+    t = t.replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return "\u0000" + (codes.length - 1) + "\u0000"; });
+    t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g, (_, a, u) => `<a href="${u}" target="_blank" rel="noopener noreferrer nofollow">${a}</a>`);
+    t = t.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, (_, p, u) => `${p}<a href="${u}" target="_blank" rel="noopener noreferrer nofollow">${u}</a>`);
+    t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>").replace(/~~([^~]+)~~/g, "<del>$1</del>");
+    return t.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[i]}</code>`);
+  };
+  const L = String(src == null ? "" : src).replace(/\r/g, "").split("\n"), out = []; let i = 0, m;
+  const li = x => { const c = x.match(/^\[([ xX])\]\s+(.*)$/); return c ? `<li class="chk${c[1] === " " ? "" : " on"}"><span aria-hidden="true">${c[1] === " " ? "☐" : "☑"}</span> ${inline(c[2])}</li>` : `<li>${inline(x)}</li>`; };
+  while (i < L.length) {
+    const s = L[i];
+    if (/^\s*$/.test(s)) { i++; continue; }
+    if (/^```/.test(s)) { const b = []; i++; while (i < L.length && !/^```/.test(L[i])) b.push(L[i++]); i++; out.push(`<pre><code>${E(b.join("\n"))}</code></pre>`); continue; }
+    if ((m = s.match(/^(#{1,4})\s+(.*)$/))) { const n = m[1].length + 2; out.push(`<h${n}>${inline(m[2])}</h${n}>`); i++; continue; }
+    if (/^\s*([-*_])\s*(\1\s*){2,}$/.test(s)) { out.push("<hr>"); i++; continue; }
+    if (/^>\s?/.test(s)) { const b = []; while (i < L.length && /^>\s?/.test(L[i])) b.push(L[i++].replace(/^>\s?/, "")); out.push(`<blockquote>${b.map(inline).join("<br>")}</blockquote>`); continue; }
+    if (/^\s*[-*+]\s+/.test(s)) { const b = []; while (i < L.length && /^\s*[-*+]\s+/.test(L[i])) b.push(L[i++].replace(/^\s*[-*+]\s+/, "")); out.push(`<ul>${b.map(li).join("")}</ul>`); continue; }
+    if (/^\s*\d+[.)]\s+/.test(s)) { const b = []; while (i < L.length && /^\s*\d+[.)]\s+/.test(L[i])) b.push(L[i++].replace(/^\s*\d+[.)]\s+/, "")); out.push(`<ol>${b.map(x => `<li>${inline(x)}</li>`).join("")}</ol>`); continue; }
+    out.push(`<p>${inline(s)}</p>`); i++;
+  }
+  return out.join("");
+}
+/* MD-END */
+const paras = t => md(t);
 const avg = w => w.tasks.length ? Math.round(w.tasks.reduce((a, t) => a + t.progress, 0) / w.tasks.length) : 0;
 const ST = { todo: "Not started", progress: "In progress", done: "Done", blocked: "Blocked" };
 const stOf = t => ST[t.status] ? t.status : (t.progress >= 100 ? "done" : t.progress > 0 ? "progress" : "todo");   // no status set = worked out from the percent
 const badge = t => { const s = stOf(t); return `<span class="badge ${s}">${ST[s]}</span>`; };
+let GOALS = [], ACTIVITY = [], LOG = null, CHEERS = {}, dataReady = false, FULL = null, adminErr = "", loadingFull = false, CURDUES = [], LIVE = null, offUntil = 0;
+const DEF_PROMPTS = ["What went well?", "What needs fixing?", "Focus for next week"];
+const prompts = () => Array.isArray(SITE.prompts) && SITE.prompts.some(Boolean) ? SITE.prompts : DEF_PROMPTS;
+const SWATCH = ["#5b8cff", "#8a3cff", "#ff5b9a", "#ff8a3c", "#f5b942", "#2ee6a0", "#12c4c4"];
+let VACC = ""; try { VACC = localStorage.getItem("vacc") || ""; } catch (e) {}
+const isLive = (w, now = Date.now()) => !w.draft && !(+w.publishAt > now);
+const pubView = d => { const W = d.WEEKS.filter(w => isLive(w)), ids = new Set(W.map(w => String(w.id))), o = { ...d, WEEKS: W };
+  delete o.TEMPLATES; delete o.RECURRING; delete o.ANNOUNCED; if (Array.isArray(d.ACTIVITY)) o.ACTIVITY = d.ACTIVITY.filter(e => ids.has(String(e.w))); return o; };
+const draftFrom = d => ({ SITE: d.SITE, WEEKS: d.WEEKS, ABOUT: d.ABOUT || "", TEMPLATES: d.TEMPLATES || [], GOALS: d.GOALS || [], RECURRING: d.RECURRING || [], LOG: d.LOG || null });
+const LOG_DEFAULT = {
+  changelog: [{ id: "c1", date: "2026-12-14", title: "Followers, goals and a faster site", items: "- **Follow along**: Atom and RSS feeds of new weeks and updates\n- **What changed** feed on the home page\n- **Stats & streaks** card\n- **Share links** with a live preview image for every week\n- **Cheers**: one-tap reactions on weeks\n- **Goals** page with progress rolled up from tasks\n- **Status** page with 30-day uptime and incidents\n- Markdown notes, reflections, accent presets and a reduce-motion option\n- A much friendlier maintenance page" }],
+  roadmap: [
+    { id: "r1", title: "Atom and RSS feeds", status: "shipped", note: "" }, { id: "r2", title: "Goals and milestones", status: "shipped", note: "Progress rolls up from linked tasks" },
+    { id: "r3", title: "Scheduled publishing", status: "shipped", note: "" }, { id: "r4", title: "Weekly summary posted to Discord", status: "shipped", note: "" },
+    { id: "r5", title: "Weekly digest by email", status: "planned", note: "" }, { id: "r6", title: "Export every week as one PDF", status: "planned", note: "" }, { id: "r7", title: "Task comments", status: "building", note: "" }]
+};
 const ACC = "#5b8cff", okHex = c => /^#[0-9a-f]{6}$/i.test(c || "");
 const root = document.documentElement;
-const accent = c => root.style.setProperty("--accent", okHex(c) ? c : ACC);
+const accent = c => root.style.setProperty("--accent", okHex(VACC) && location.hash !== "#admin" ? VACC : okHex(c) ? c : ACC);   // a visitor-chosen colour wins on the public pages
 function setTheme(t) {
   root.dataset.theme = t; try { localStorage.setItem("theme", t); } catch (e) {}
   const b = $("theme"); b.textContent = t === "dark" ? "☀" : "☾";
@@ -298,6 +379,7 @@ function tlHtml() {
 }
 
 function calHtml() {
+  CURDUES = dueItems();
   const t0 = today(), rg = WEEKS.map(w => ({ w, r: weekRange(w) })).filter(x => x.r);
   if (!calM) { const c = rg.find(x => t0 >= x.r[0] && t0 <= x.r[1]) || rg[rg.length - 1], b = c ? c.r[0] : t0; calM = new Date(b.getFullYear(), b.getMonth(), 1); }
   const y = calM.getFullYear(), m = calM.getMonth(), off = (new Date(y, m, 1).getDay() + 6) % 7, rows = Math.ceil((off + new Date(y, m + 1, 0).getDate()) / 7);
@@ -305,9 +387,9 @@ function calHtml() {
   for (let k = 0; k < rows * 7; k++) {
     const d = new Date(y, m, 1 - off + k), h = rg.find(x => d >= x.r[0] && d <= x.r[1]), cl = (d.getMonth() !== m ? "out " : "") + (same(d, t0) ? "today2 " : "");
     const chip = h && (same(d, h.r[0]) || k % 7 === 0) ? `<span class="chip">W${esc(h.w.id)} · ${avg(h.w)}%</span>` : "";
-    c += h ? `<a class="${cl}inw" style="--p:${avg(h.w)}" href="#week-${h.w.id}" title="${esc(h.w.title)}"><span class="dn">${d.getDate()}</span>${chip}</a>` : `<div class="${cl}"><span class="dn">${d.getDate()}</span></div>`;
+    c += h ? `<a class="${cl}inw" style="--p:${avg(h.w)}" href="#week-${h.w.id}" title="${esc(h.w.title)}"><span class="dn">${d.getDate()}</span>${chip}${dueChips(d)}</a>` : `<div class="${cl}"><span class="dn">${d.getDate()}</span>${dueChips(d)}</div>`;
   }
-  return `<div class="calh"><button class="btn sm2" data-v="calprev">‹</button><h3>${calM.toLocaleString("en-GB", { month: "long", year: "numeric" })}</h3><button class="btn sm2" data-v="caltoday">Today</button><button class="btn sm2" data-v="calnext">›</button></div><div class="cal">${c}</div><p class="muted" style="margin-top:10px">Shaded days belong to a week; the fill height shows how complete it is. Click one to open it.</p>`;
+  return `<div class="calh"><button class="btn sm2" data-v="calprev">‹</button><h3>${calM.toLocaleString("en-GB", { month: "long", year: "numeric" })}</h3><button class="btn sm2" data-v="caltoday">Today</button><button class="btn sm2" data-v="calnext">›</button></div><div class="cal">${c}</div><p class="muted" style="margin-top:10px">Shaded days belong to a week; the fill height shows how complete it is. 📌 marks a task deadline and 🎯 a goal target.</p>`;
 }
 
 const dueHtml = t => { if (!ISO.test(t.due || "")) return ""; const d = pIso(t.due), over = stOf(t) !== "done" && d < today();
@@ -337,21 +419,144 @@ function histHtml() {
     <text x="${px}" y="${Ht - 1}" font-size="10" fill="var(--muted)">${dd(t0)}</text><text x="${Wd - px}" y="${Ht - 1}" font-size="10" text-anchor="end" fill="var(--muted)">${dd(t1)}</text></svg></div>`;
 }
 
+
+/* ---------- stats & streaks ---------- */
+function statsOf() {
+  const W = WEEKS, tasks = W.flatMap(w => w.tasks), done = tasks.filter(t => stOf(t) === "done").length;
+  const f = W.map(w => (w.tasks.length && avg(w) >= 100) ? 1 : 0); let best = 0, run = 0; for (const x of f) { run = x ? run + 1 : 0; if (run > best) best = run; }
+  let end = f.length - 1; if (end >= 0 && !f[end] && !W[end].archived) end--; let curW = 0; for (let i = end; i >= 0 && f[i]; i--) curW++;
+  const dk = t => { const d = new Date(t); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+  const days = [...new Set(HIST.filter(p => p && p.t).map(p => dk(p.t)))].sort(), dn = x => Math.round(Date.parse(x + "T00:00:00Z") / 864e5);
+  let bestD = 0, runD = 0, prev = null; for (const x of days) { const n = dn(x); runD = prev !== null && n - prev === 1 ? runD + 1 : 1; prev = n; if (runD > bestD) bestD = runD; }
+  const curD = prev !== null && dn(dk(Date.now())) - prev <= 1 ? runD : 0;
+  return { tasks: tasks.length, done, weeks: W.length, complete: f.reduce((a, b) => a + b, 0), avg: overall(), best, curW, bestD, curD };
+}
+function statsHtml() {
+  if (!WEEKS.length) return "";
+  const s = statsOf(), box = (b, l, sub) => `<div class="stat"><b>${b}</b><small>${l}</small>${sub ? `<small style="display:block">${sub}</small>` : ""}</div>`;
+  return `<div class="card"><b>Stats &amp; streaks</b><div class="stats" style="margin-top:10px">${box(s.avg + "%", "Average completion")}${box(`${s.complete}/${s.weeks}`, "Weeks completed")}${box(`${s.done}/${s.tasks}`, "Tasks done")}${box("🔥 " + s.curW, "Week streak", "best " + s.best)}${box("📅 " + s.curD, "Update streak (days)", "best " + s.bestD)}</div>
+    <div class="muted">A week is complete when every task is at 100%. The update streak counts days in a row with a published update.</div></div>`;
+}
+
+/* ---------- what changed ---------- */
+function whatChangedHtml() {
+  const byId = new Map(WEEKS.map(w => [String(w.id), w])); let ev = ACTIVITY.filter(e => byId.has(String(e.w)));
+  if (!ev.length) ev = WEEKS.filter(w => w.updated).map(w => ({ t: w.updated, k: "edit", w: w.id }));
+  ev = ev.sort((a, b) => b.t - a.t).slice(0, 6); if (!ev.length) return "";
+  const row = e => { const w = byId.get(String(e.w)), n = e.n || 0;
+    const [ic, tx] = e.k === "new" ? ["🆕", `<b>${esc(w.title)}</b> was added`] : e.k === "done" ? ["✅", `<b>${esc(w.title)}</b>: ${n} task${n === 1 ? "" : "s"} completed${(e.names || []).length ? " · " + esc(e.names.join(", ")) : ""}`] : ["✏️", `<b>${esc(w.title)}</b> updated`];
+    return `<a class="al" href="#week-${esc(w.id)}" style="text-decoration:none;color:inherit"><span>${ic} ${tx}</span><span class="muted" title="${abs(e.t)}">${rel(e.t)}</span></a>`; };
+  return `<div class="card"><div class="row" style="margin-bottom:10px"><b>What changed</b><span class="muted noprint">Follow: <a class="elink" href="/feed.xml">Atom</a> · <a class="elink" href="/rss.xml">RSS</a></span></div>${ev.map(row).join("")}</div>`;
+}
+
+/* ---------- goals ---------- */
+const goalTasks = g => WEEKS.flatMap(w => w.tasks.map(t => ({ w, t }))).filter(x => x.t.goal === g.id);
+const goalPct = g => { const ts = goalTasks(g); return ts.length ? Math.round(ts.reduce((a, x) => a + x.t.progress, 0) / ts.length) : Math.min(100, Math.max(0, +g.manual || 0)); };
+const goalName = id => (GOALS.find(g => g.id === id) || {}).title;
+function goalsHtml() {
+  if (!GOALS.length) return `<h2>Goals</h2><div class="card"><div class="empty">No goals yet. Check back soon.</div></div>`;
+  const t0 = today();
+  const card = g => { const ts = goalTasks(g), p = goalPct(g), tg = ISO.test(g.target || "") ? pIso(g.target) : null, dl = tg ? Math.round((tg - t0) / 864e5) : 0, byW = new Map();
+    ts.forEach(x => { if (!byW.has(x.w.id)) byW.set(x.w.id, { w: x.w, l: [] }); byW.get(x.w.id).l.push(x.t); });
+    return `<div class="card"><div class="row"><div><b>🎯 ${esc(g.title)}</b>${tg ? `<div class="muted">Target ${tg.getDate()} ${MN[tg.getMonth()]} ${tg.getFullYear()} · ${p >= 100 ? "reached 🎉" : dl < 0 ? Math.abs(dl) + " day" + (dl === -1 ? "" : "s") + " overdue" : dl === 0 ? "due today" : dl + " day" + (dl === 1 ? "" : "s") + " left"}</div>` : ""}</div><b>${p}%</b></div>
+      <div style="margin:10px 0">${bar(p)}</div>${g.desc ? `<div class="notes">${md(g.desc)}</div>` : ""}
+      ${ts.length ? [...byW.values()].map(({ w, l }) => `<div class="goalw"><a class="elink" href="#week-${esc(w.id)}"><b>${esc(w.title)}</b></a>${l.map(t => `<div class="gt"><span>${esc(t.name)}</span><span>${badge(t)} <span class="muted">${t.progress}%</span></span></div>`).join("")}</div>`).join("") : `<div class="muted">No tasks linked yet${+g.manual ? " · progress is set by hand" : ""}.</div>`}</div>`; };
+  return `<h2>Goals</h2><p class="muted" style="margin-bottom:14px">Long-term targets. Progress rolls up from the weekly tasks linked to each goal.</p>${GOALS.map(card).join("")}`;
+}
+
+/* ---------- deadlines (timeline + calendar) ---------- */
+function dueItems() {
+  const t0 = today(), out = [];
+  WEEKS.forEach(w => w.tasks.forEach(t => { if (ISO.test(t.due || "")) { const d = pIso(t.due), dn = stOf(t) === "done"; out.push({ d, label: t.name, w, over: !dn && d < t0, done: dn, kind: "task" }); } }));
+  GOALS.forEach(g => { if (ISO.test(g.target || "")) { const d = pIso(g.target), p = goalPct(g); out.push({ d, label: g.title, over: p < 100 && d < t0, done: p >= 100, kind: "goal" }); } });
+  return out.sort((a, b) => a.d - b.d);
+}
+function dueChips(d) {
+  const ds = CURDUES.filter(x => same(x.d, d)); if (!ds.length) return "";
+  return ds.slice(0, 2).map(x => `<span class="dchip ${x.over ? "over" : x.done ? "ok" : ""}" title="${esc(x.kind === "goal" ? "Goal target: " : "Due: ")}${esc(x.label)}">${x.kind === "goal" ? "🎯" : "📌"} ${esc(x.label)}</span>`).join("") + (ds.length > 2 ? `<span class="dchip">+${ds.length - 2} more</span>` : "");
+}
+function deadlinesHtml() {
+  const l = dueItems().filter(x => !x.done).slice(0, 8); if (!l.length) return "";
+  return `<div class="card"><b>Upcoming deadlines</b><div style="margin-top:10px">${l.map(x => `<a class="al" href="${x.kind === "goal" ? "#goals" : "#week-" + esc(x.w.id)}" style="text-decoration:none;color:inherit"><span>${x.kind === "goal" ? "🎯" : "📌"} ${esc(x.label)}${x.w ? ` <span class="muted">· ${esc(x.w.title)}</span>` : ""}</span><span class="${x.over ? "badge blocked" : "muted"}">${x.over ? "Overdue · " : ""}${x.d.getDate()} ${MN[x.d.getMonth()]}</span></a>`).join("")}</div></div>`;
+}
+
+/* ---------- reflection, cheers, share ---------- */
+const reflHtml = w => { const r = Array.isArray(w.reflect) ? w.reflect : [], l = prompts().map((q, i) => r[i] && String(r[i]).trim() ? `<h4 style="margin:0 0 6px">${esc(q)}</h4>${md(r[i])}` : "").filter(Boolean);
+  return l.length ? `<div class="card notes"><h3 style="margin-bottom:12px">Weekly reflection</h3>${l.join("")}</div>` : ""; };
+const CH = [["clap", "👏", "Applaud"], ["fire", "🔥", "Fire"], ["heart", "❤️", "Love"], ["party", "🎉", "Celebrate"]];
+let mine = {}; try { mine = JSON.parse(localStorage.getItem("cheered") || "{}"); } catch (e) {}
+const cheerSum = id => Object.values(CHEERS[id] || {}).reduce((a, b) => a + b, 0);
+const cheerHtml = id => `<div class="cheers noprint" role="group" aria-label="Send a cheer">${CH.map(([k, em, l]) => { const n = (CHEERS[id] || {})[k] || 0, m = mine[id + ":" + k];
+  return `<button class="cheer ${m ? "mine" : ""}" type="button" data-v="cheer" data-w="${esc(id)}" data-e="${k}" title="${l}" aria-label="${l}, ${n} so far"><span>${em}</span><b>${n || ""}</b></button>`; }).join("")}</div>`;
+async function loadCheers() { try { const r = await fetch("/api/cheer"); if (!r.ok) return; const j = await r.json(); if (JSON.stringify(j) !== JSON.stringify(CHEERS)) { CHEERS = j; if (/^#week-/.test(location.hash) || !location.hash || location.hash === "#home") render(true); } } catch (e) {} }
+async function sendCheer(w, e) {
+  const k = w + ":" + e, sv = () => { try { localStorage.setItem("cheered", JSON.stringify(mine)); } catch (_) {} };
+  if (mine[k]) return toast("You already sent that one. Thank you!");
+  (CHEERS[w] = CHEERS[w] || {})[e] = (CHEERS[w][e] || 0) + 1; mine[k] = 1; render(true);
+  const r = await fetch("/api/cheer", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ w, e }) }).catch(() => null);
+  if (r && r.ok) { sv(); return toast("Cheer sent 🎉"); }
+  const msg = r ? (await r.text()).slice(0, 100) : "Couldn’t send. Try again.";
+  if (r && r.status === 429 && /already/i.test(msg)) { sv(); return toast(msg); }
+  CHEERS[w][e]--; delete mine[k]; render(true); toast(msg, "err");
+}
+async function shareWeek(id) { const w = WEEKS.find(x => String(x.id) === String(id)); if (!w) return; const url = location.origin + "/w/" + w.id;
+  if (navigator.share) { try { await navigator.share({ title: w.title, text: `${w.title}: ${avg(w)}% complete`, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  copyTxt(url); }
+
+/* ---------- changelog + roadmap ---------- */
+function logHtml() {
+  const L = LOG || LOG_DEFAULT, rm = L.roadmap || [], cl = [...(L.changelog || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const cols = [["building", "🛠 In progress"], ["planned", "🗓 Planned"], ["shipped", "✅ Shipped"]];
+  return `<h2>Changelog &amp; roadmap</h2><p class="muted" style="margin-bottom:14px">What's new on this site, and what's coming next.</p>
+    <h3 style="margin-bottom:10px">Roadmap</h3><div class="rm">${cols.map(([k, l]) => { const it = rm.filter(x => x.status === k); return `<div class="card"><b>${l}</b>${it.length ? it.map(x => `<div class="rmi">${esc(x.title)}${x.note ? `<div class="muted">${esc(x.note)}</div>` : ""}</div>`).join("") : `<div class="muted" style="margin-top:8px">Nothing here yet.</div>`}</div>`; }).join("")}</div>
+    <h3 style="margin-bottom:10px">Changelog</h3>${cl.length ? cl.map(c => `<div class="card"><div class="row"><b>${esc(c.title)}</b><span class="muted">${esc(c.date)}</span></div><div class="notes" style="margin-top:8px">${md(c.items || "")}</div></div>`).join("") : `<div class="empty">No entries yet.</div>`}`;
+}
+
+/* ---------- status page ---------- */
+async function pingHealth() { const t = performance.now(); try { const r = await fetch("/api/health", { cache: "no-store" }); LIVE = { ok: r.ok, ms: Math.round(performance.now() - t), t: Date.now() }; } catch (e) { LIVE = { ok: false, ms: 0, t: Date.now() }; } if (location.hash === "#status") render(true); }
+const durTxt = s => s < 60 ? s + " s" : s < 3600 ? Math.round(s / 60) + " min" : Math.floor(s / 3600) + " h " + Math.round(s % 3600 / 60) + " min";
+function statusHtml() {
+  const up = UP, ok = LIVE ? LIVE.ok : null, col = ok === false || (up && up.status !== 2 && up.status != null) ? "var(--st-block)" : "var(--st-done)";
+  const head = ok === null && !up ? "Checking…" : ok === false || (up && up.status !== 2) ? "Possible outage" : "All systems operational";
+  const pc = v => v == null || v === "" || isNaN(+v) ? "–" : (+v).toFixed(2) + "%", box = (b, l) => `<div class="stat"><b>${b}</b><small>${l}</small></div>`;
+  let body;
+  if (up) {
+    const n = (up.days || []).length, t0 = today(), dc = v => v == null ? "var(--track)" : v >= 99.9 ? "var(--st-done)" : v >= 99 ? "#f5b942" : "var(--st-block)";
+    const bars = (up.days || []).map((v, i) => { const d = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() - (n - 1 - i)); return `<i style="background:${dc(v)}" title="${d.getDate()} ${MN[d.getMonth()]}: ${v == null ? "no data" : v.toFixed(2) + "%"}"></i>`; }).join("");
+    body = `<div class="stats">${box(pc(up.d1), "Last 24 hours")}${box(pc(up.d7), "Last 7 days")}${box(pc(up.d30), "Last 30 days")}${box(pc(up.all), "All time")}</div>
+      ${bars ? `<div class="card"><b>Last 30 days</b><div class="days" role="img" aria-label="Daily uptime for the last 30 days">${bars}</div><div class="row muted" style="font-size:.75rem"><span>30 days ago</span><span>Today</span></div></div>` : ""}
+      <div class="card"><b>Incident history</b><div style="margin-top:10px">${(up.incidents || []).length ? up.incidents.map(i => `<div class="al"><span>🔴 Down${i.reason ? ` <span class="muted">· ${esc(i.reason)}</span>` : ""}</span><span class="muted">${abs(i.start)} · ${i.seconds ? "lasted " + durTxt(i.seconds) : "ongoing"}</span></div>`).join("") : `<div class="empty">No incidents recorded recently 🎉</div>`}</div></div>`;
+  } else body = `<div class="card"><div class="empty">Detailed uptime monitoring isn't connected yet, so only the live check above is shown.</div></div>`;
+  return `<h2>Status</h2><div class="card"><div class="status"><span class="dot" style="background:${col}"></span><b>${head}</b><span class="muted">${LIVE ? `Live check ${LIVE.ok ? "passed" : "failed"}${LIVE.ok ? " · " + LIVE.ms + " ms" : ""}` : ""}${up ? ` · monitor reports ${up.status === 2 ? "up" : "a problem"}` : ""}</span></div></div>${body}`;
+}
+
+/* ---------- visitor appearance (accent presets, reduced motion) ---------- */
+function paletteHtml() {
+  const mo = root.dataset.motion === "reduce" || (!root.dataset.motion && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  return `<b>Appearance</b><div class="sw" style="margin:10px 0">${SWATCH.map(c => `<button type="button" style="background:${c}" data-v="vacc" data-k="${c}" title="${c}" aria-label="Accent ${c}"></button>`).join("")}</div>
+    <div class="row" style="justify-content:flex-start;gap:10px"><input type="color" id="vcol" value="${okHex(VACC) ? VACC : okHex(SITE.accent) ? SITE.accent : ACC}" aria-label="Custom accent colour" style="width:44px;height:32px;padding:0;border:0;background:none;cursor:pointer"><button class="btn sm2" type="button" data-v="vaccreset">Use the site colour</button></div>
+    <label class="chk2"><input type="checkbox" id="vmotion" ${mo ? "checked" : ""}> Reduce motion</label>`;
+}
+const setVacc = c => { VACC = c || ""; try { c ? localStorage.setItem("vacc", c) : localStorage.removeItem("vacc"); } catch (e) {} accent(SITE.accent); };
+const skeleton = () => `<div class="sk" style="margin:50px auto 24px;width:min(420px,70%);height:46px"></div><div class="sk" style="height:18px;width:min(300px,50%);margin:0 auto 34px"></div><div class="sk" style="height:150px;margin-bottom:14px;border-radius:16px"></div><div class="sk" style="height:96px;margin-bottom:14px;border-radius:16px"></div><div class="sk" style="height:96px;border-radius:16px"></div>`;
+
 const latestId = () => (([...WEEKS].reverse().find(w => !w.archived) || WEEKS[WEEKS.length - 1]) || {}).id;
 function render(live) {
   let h = location.hash.slice(1) || "home";
   if (h === "week-latest") h = "week-" + latestId();
   document.body.classList.toggle("isadm", h === "admin"); $("app").classList.toggle("wide", h === "admin");
-  $("nav").innerHTML = PAGES.map(p => {
-    const on = p.id === h || (p.id === "week-latest" && h === "week-" + latestId());
-    return `<a class="btn ${on ? "on" : ""}" href="#${p.id}">${esc(p.label)}</a>`;
-  }).join("");
+  const link = p => { const on = p.id === h || (p.id === "week-latest" && h === "week-" + latestId()); return `<a class="btn ${on ? "on" : ""}" href="#${p.id}" ${on ? 'aria-current="page"' : ""}>${esc(p.label)}</a>`; };
+  const more = PAGES.filter(p => p.more);
+  $("nav").innerHTML = PAGES.filter(p => !p.more).map(link).join("") + (more.length ? `<details class="more"><summary class="btn ${more.some(p => p.id === h) ? "on" : ""}">More ▾</summary><div>${more.map(link).join("")}</div></details>` : "");
   accent(h === "admin" && draft ? draft.SITE.accent : SITE.accent);
   if (h === "admin") return admin();
+  if (!dataReady && !loadErr && h !== "contact") { $("app").innerHTML = `<div role="status" aria-busy="true" aria-label="Loading">${skeleton()}</div>`; return; }
+  document.title = SITE.title || "Tracker";
+  if (h === "status" && (!LIVE || Date.now() - LIVE.t > 60000)) pingHealth();
   const cur = WEEKS.find(w => w.id === SITE.currentWeek) || WEEKS[WEEKS.length - 1] || { tasks: [] };
   const card = w => `
     <div class="card"><div class="row">
-      <div><b>${esc(w.title)}</b><div class="muted">${esc(w.dates)} · ${esc(w.summary)}</div>${upd(w.updated)}</div>
+      <div><b>${esc(w.title)}</b><div class="muted">${esc(w.dates)} · ${esc(w.summary)}${cheerSum(w.id) ? ` · 👏 ${cheerSum(w.id)}` : ""}</div>${upd(w.updated)}</div>
       <a class="btn" href="#week-${w.id}">View in depth</a></div>
       <div style="margin-top:12px">${bar(avg(w), true)}</div></div>`;
   const sec = (t, l) => l.length ? `<h2>${t}</h2>${l.map(w => card(w)).join("")}` : "";
@@ -362,12 +567,18 @@ function render(live) {
   if (h === "home") {
     html = `<div class="status"><span class="dot"></span><b>Weekly Progress</b>${bar(avg(cur))}<span class="pct">${avg(cur)}%</span></div>
       <div class="hero"><h1>${esc(SITE.title)}</h1><p>${esc(SITE.tagline)}</p></div>
-      ${searchBox()}${overallHtml()}${histHtml()}${weekCards}`;
+      ${searchBox()}${overallHtml()}${statsHtml()}${whatChangedHtml()}${histHtml()}${weekCards}`;
   } else if (h === "weeks") {
     html = `<h2>All Weeks</h2>${searchBox()}${weekCards}`;
+  } else if (h === "goals") {
+    html = goalsHtml();
+  } else if (h === "changelog") {
+    html = logHtml();
+  } else if (h === "status") {
+    html = statusHtml();
   } else if (h === "timeline") {
     html = `<div class="row" style="margin-bottom:14px"><h2 style="margin:0">Timeline</h2><div class="seg"><button class="btn ${view === "timeline" ? "on" : ""}" data-v="timeline">Timeline</button><button class="btn ${view === "calendar" ? "on" : ""}" data-v="calendar">Calendar</button></div></div>
-      <div class="status" style="margin-bottom:16px"><b>Overall</b>${bar(overall())}<span class="pct">${overall()}%</span></div>${view === "calendar" ? `<div class="card">${calHtml()}</div>` : tlHtml()}`;
+      <div class="status" style="margin-bottom:16px"><b>Overall</b>${bar(overall())}<span class="pct">${overall()}%</span></div>${deadlinesHtml()}${view === "calendar" ? `<div class="card">${calHtml()}</div>` : tlHtml()}`;
   } else if (h === "contact") {
     html = `<h2>Ask me a question</h2><div class="card ed"><p class="muted" style="margin-bottom:12px">Ask about my work and attach images if it helps. Your message goes privately to me on Discord.</p>
       <form id="cf"><label>Your name (optional)</label><input name="name" maxlength="100">
@@ -380,17 +591,20 @@ function render(live) {
     html = `<h2>About</h2><div class="card notes">${ABOUT.trim() ? paras(ABOUT) : `<p class="muted">Nothing here yet.</p>`}</div>`;
   } else {
     const w = WEEKS.find(x => "week-" + x.id === h);
+    if (w) document.title = `${w.title} · ${SITE.title || "Tracker"}`;
+    const gl = t => t.goal && goalName(t.goal) ? `<a class="tag" href="#goals" title="Goal">🎯 ${esc(goalName(t.goal))}</a>` : "", rc = t => t.recl ? `<span class="tag">🔁 ${esc(t.recl)}</span>` : "";
     html = !w ? `<h2>Page not found</h2><a class="btn" href="#home">Back home</a>` : `
-      <div class="row noprint"><a class="btn" href="#weeks">&larr; All weeks</a><span class="acts"><button class="btn sm2" data-v="copyweek" data-id="${esc(w.id)}">📋 Copy as text</button><button class="btn sm2" data-v="print">🖨 Print</button></span></div>
+      <div class="row noprint"><a class="btn" href="#weeks">&larr; All weeks</a><span class="acts"><button class="btn sm2" data-v="share" data-id="${esc(w.id)}">🔗 Share</button><button class="btn sm2" data-v="copyweek" data-id="${esc(w.id)}">📋 Copy as text</button><button class="btn sm2" data-v="print">🖨 Print</button></span></div>
       <h2 style="margin-top:18px">${esc(w.title)}</h2>
       <div class="muted" style="margin-bottom:14px">${esc(w.dates)}${w.updated ? " · " + upd(w.updated, 1) : ""}</div>
       <div class="status" style="margin-bottom:18px"><b>Overall</b>${bar(avg(w))}<span class="pct">${avg(w)}%</span></div>
-      <div class="card">${!w.tasks.length ? `<div class="empty">No tasks added for this week yet.</div>` : w.tasks.map(t => `<div class="task"><div class="top"><span class="tn"><b>${esc(t.name)}</b>${badge(t)}${dueHtml(t)}</span><span class="muted">${t.progress}%</span></div>${bar(t.progress, true)}${t.note ? `<div class="muted" style="margin-top:6px">${esc(t.note)}</div>` : ""}</div>`).join("")}</div>
-      ${(w.images || []).length ? `<div class="gallery">${w.images.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join("")}</div>` : ""}<div class="card notes"><h3 style="margin-bottom:12px">In-depth overview</h3>${w.notes && w.notes.trim() ? paras(w.notes) : `<p class="muted">No overview written yet.</p>`}</div>`;
+      ${cheerHtml(w.id)}
+      <div class="card">${!w.tasks.length ? `<div class="empty">No tasks added for this week yet.</div>` : w.tasks.map(t => `<div class="task"><div class="top"><span class="tn"><b>${esc(t.name)}</b>${badge(t)}${dueHtml(t)}${rc(t)}${gl(t)}</span><span class="muted">${t.progress}%</span></div>${bar(t.progress, true)}${t.note ? `<div class="muted" style="margin-top:6px">${esc(t.note)}</div>` : ""}</div>`).join("")}</div>
+      ${(w.images || []).length ? `<div class="gallery">${w.images.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Screenshot for ${esc(w.title)}" loading="lazy"></a>`).join("")}</div>` : ""}<div class="card notes"><h3 style="margin-bottom:12px">In-depth overview</h3>${w.notes && w.notes.trim() ? paras(w.notes) : `<p class="muted">No overview written yet.</p>`}</div>${reflHtml(w)}`;
   }
   const app = $("app"), y = scrollY;
   if (!live) { app.style.animation = "none"; app.offsetHeight; app.style.animation = ""; }
-  app.innerHTML = html;
+  app.innerHTML = html; app.removeAttribute("data-pre");
   if (h === "contact") bindContact();
   bindSearch();
   if (live) { app.style.animation = "none"; app.querySelectorAll("[data-w]").forEach(el => el.style.width = el.dataset.w + "%"); scrollTo(0, y); return; }
@@ -418,7 +632,7 @@ async function loadUptime() {
   try {
     const j = await (await fetch("/api/uptime")).json();
     if (!j.ok) return;
-    UP = j; document.querySelector(".uptime .dot").style.background = j.status === 2 ? "" : "#ff5b6e"; tick();
+    UP = j; document.querySelector(".uptime .dot").style.background = j.status === 2 ? "" : "#ff5b6e"; tick(); if (location.hash === "#status") render(true);
   } catch (e) {}
 }
 let tk = 0;
@@ -432,7 +646,7 @@ function tick() {
 
 let pw = sessionStorage.getItem("pw") || "", draft = null, offMsg = "", dirty = false, saving = false, loaded = false, siteOn = null, loadErr = null, vers = null;
 const adm = { tab: "dash", wk: 0, f: "all", q: "" };
-const MUT = ["addw","delw","addt","delt","tup","tdown","setp","up","down","arch","delimg","clr","acc","accreset","dupw","dupt","alldone"];
+const MUT = ["addw","delw","addt","delt","tup","tdown","setp","up","down","arch","delimg","clr","acc","accreset","dupw","dupt","alldone","duplast","addrec","tplsave","tpldel","addgoal","delgoal","addrecur","delrecur","logdef","addrm","delrm","addcl","delcl"];
 let chk = null, hist = [], lastSnap = 0;
 const snap = f => { if (!draft) return; if (f || Date.now() - lastSnap > 1500) { hist.push(JSON.stringify(draft)); if (hist.length > 60) hist.shift(); } lastSnap = Date.now(); };
 function loadChk() {
@@ -447,7 +661,7 @@ function checks() {
   const fnOk = chk.h === "ok" || String(chk.h).startsWith("PROBLEM");
   return chkRow(fnOk, "Backend functions", fnOk ? "Running" : chk.h) +
     chkRow(chk.h === "ok", "Storage & password", chk.h === "ok" ? "Connected" : fnOk ? chk.h : "Unknown") +
-    chkRow(!loadErr, "Saved content", loadErr === "empty" ? "Nothing saved yet" : loadErr ? "Can’t load (error " + loadErr + ")" : `Loaded · ${WEEKS.length} week${WEEKS.length === 1 ? "" : "s"}`) +
+    chkRow(!loadErr, "Saved content", loadErr === "empty" ? "Nothing saved yet" : loadErr ? "Can’t load (error " + loadErr + ")" : `Loaded · ${(FULL ? FULL.WEEKS : WEEKS).length} week${(FULL ? FULL.WEEKS : WEEKS).length === 1 ? "" : "s"}`) +
     chkRow(!!d && d.publicKey === "looks correct" && d.adminIds === "set", "Discord bot", d ? `key ${d.publicKey}, admin IDs ${d.adminIds}` : "Endpoint unreachable") +
     chkRow(!!UP, "Uptime monitor", UP ? `${(+(UP.d30 || UP.all)).toFixed(2)}% over 30 days` : "Not set up (using the simple counter)") +
     chkRow(siteOn !== false, "Site visibility", siteOn === false ? "OFFLINE" : "Live") +
@@ -463,15 +677,16 @@ function dash() {
     else if (!w.start && !w.dates) al.push(["📅", `${esc(w.title)} has no dates, so it won’t show on the timeline`, go(i)]);
     else if (avg(w) < 100 && w.updated && Date.now() - w.updated > 7 * 864e5) al.push(["⏳", `${esc(w.title)} hasn’t been edited in ${Math.floor((Date.now() - w.updated) / 864e5)} days`, go(i)]); });
   if (W.length && !W.some(w => w.id == D.SITE.currentWeek)) al.push(["⚠️", "The home progress bar points at a week that no longer exists", 'data-a="tab" data-k="site"']);
+  W.forEach((w, i) => { const v = visOf(w); if (v === "draft") al.push(["📝", `${esc(w.title)} is a draft (hidden from visitors)`, go(i)]); else if (v === "sched") al.push(["🕒", `${esc(w.title)} goes live ${esc(new Date(w.publishAt).toLocaleString())}`, go(i)]); });
   const recent = W.map((w, i) => ({ w, i })).filter(x => x.w.updated).sort((a, b) => b.w.updated - a.w.updated).slice(0, 5);
   return `<div class="stats"><div class="stat"><b>${o}%</b><small>Overall</small></div><div class="stat"><b>${n("done")}/${tasks.length}</b><small>Tasks done</small></div><div class="stat"><b>${n("progress")}</b><small>In progress</small></div><div class="stat"><b>${n("blocked")}</b><small>Blocked</small></div><div class="stat"><b>${W.filter(w => !w.archived).length}</b><small>Current weeks</small></div></div>
-  <div class="card"><h3 style="margin-bottom:10px">Quick actions</h3><div class="acts"><button class="btn sm2 on" data-a="addw">+ New week</button><button class="btn sm2" data-a="export">⬇ Backup (JSON)</button>${siteOn === false ? `<button class="btn sm2 on" data-a="siteon">Turn site ON</button>` : `<button class="btn sm2" data-a="siteoff">Turn site OFF</button>`}<a class="btn sm2" href="#home">View site</a></div></div>
+  <div class="card"><h3 style="margin-bottom:10px">Quick actions</h3><div class="acts"><button class="btn sm2 on" data-a="addw">+ New week</button><button class="btn sm2" data-a="duplast">⧉ Duplicate last week</button><button class="btn sm2" data-a="export">⬇ Backup (JSON)</button>${siteOn === false ? `<button class="btn sm2 on" data-a="siteon">Turn site ON</button>` : `<button class="btn sm2" data-a="siteoff">Turn site OFF</button>`}<a class="btn sm2" href="#home">View site</a></div></div>
   <div class="two"><div class="card"><h3 style="margin-bottom:10px">Needs attention</h3>${al.length ? al.map(([ic, tx, at]) => `<div class="al"><span>${ic} ${tx}</span><button class="btn sm2" ${at}>Open</button></div>`).join("") : `<div class="empty">All clear 🎉</div>`}</div>
   <div class="card"><h3 style="margin-bottom:10px">System checks</h3>${checks()}</div></div>
   <div class="card"><h3 style="margin-bottom:10px">Recently edited</h3>${recent.length ? recent.map(({ w, i }) => `<div class="al"><span>${esc(w.title)} · ${avg(w)}%</span><span class="muted">${rel(w.updated)}</span><button class="btn sm2" ${go(i)}>Edit</button></div>`).join("") : `<div class="empty">Nothing edited yet.</div>`}</div>`;
 }
 const post = (body, p) => fetch("/api/data", { method: "POST", headers: { "content-type": "application/json", "x-admin-password": p }, body: JSON.stringify(body) });
-function apply(d) { SITE = Object.assign({ discordId: SITE.discordId }, d.SITE); WEEKS = d.WEEKS; ABOUT = d.ABOUT || ""; UPD = d.updatedAt || 0; HIST = Array.isArray(d.HISTORY) ? d.HISTORY : []; look(); discord(); }
+function apply(d) { SITE = Object.assign({ discordId: SITE.discordId }, d.SITE); WEEKS = d.WEEKS; ABOUT = d.ABOUT || ""; UPD = d.updatedAt || 0; HIST = Array.isArray(d.HISTORY) ? d.HISTORY : []; GOALS = Array.isArray(d.GOALS) ? d.GOALS : []; ACTIVITY = Array.isArray(d.ACTIVITY) ? d.ACTIVITY : []; LOG = d.LOG || null; look(); discord(); }
 const clone = o => JSON.parse(JSON.stringify(o));
 
 /* ---------- Live updates: open pages check for changes every few seconds ---------- */
@@ -488,58 +703,123 @@ function warn() {
 let raw = null;
 async function poll() {
   if (loaded && document.hidden) return;
+  let ok = false;
   try {
     const r = await fetch("/api/data", { cache: "no-store" });
     if (!r.ok) { loadErr = r.status; warn(); return; }
-    const t = await r.text(); if (t === raw) { if (loadErr) { loadErr = null; warn(); } return; }
+    const t = await r.text(); if (t === raw) { ok = true; if (loadErr) { loadErr = null; warn(); } return; }
     const had = raw !== null; raw = t; const d = JSON.parse(t);
     if (!(d && d.WEEKS && d.SITE)) { loadErr = d === null ? "empty" : "bad"; warn(); return; }
-    loadErr = null; warn();
+    ok = true; loadErr = null; dataReady = true; warn();
     apply(d); const h = location.hash.slice(1);
     if (h === "admin") { if (draft) accent(draft.SITE.accent); }
     else if (h !== "contact") { render(had); if (had) toast("Updated just now"); }
-  } catch (e) { if (!loadErr) loadErr = "network"; warn(); } finally { if (!loaded) { loaded = true; if (location.hash === "#admin") render(); } }
+  } catch (e) { if (!loadErr) loadErr = "network"; warn(); } finally { if (!loaded) { loaded = true; if (!ok) dataReady = true; if (location.hash === "#admin" || !ok) render(); } }
 }
 
 /* ---------- Admin ---------- */
 const fld = (l, p, v, o = {}) => `<div class="fld"><label>${l}</label>${o.area ? `<textarea data-p="${p}" ${o.ph ? `placeholder="${o.ph}"` : ""}>${esc(v ?? "")}</textarea>` : `<input type="${o.type || "text"}" data-p="${p}" value="${esc(v ?? "")}" ${o.ph ? `placeholder="${o.ph}"` : ""}>`}${o.help ? `<small>${o.help}</small>` : ""}</div>`;
 const imgFld = (l, key, v) => `<div class="fld"><label>${l}</label><div class="drop">${v ? `<img class="prev" src="${esc(v)}" alt="">` : ""}<input type="file" accept="image/*" data-up="${key}">${v ? `<button class="btn sm2" data-a="clr" data-k="${key}">Remove</button>` : ""}</div><input data-p="SITE.${key}" value="${esc(v || "")}" placeholder="…or paste an image URL"></div>`;
 const wlist = () => { const q = (adm.q || "").toLowerCase(); const h = draft.WEEKS.map((w, i) => ({ w, i })).filter(({ w }) => (adm.f === "all" || (adm.f === "past") === !!w.archived) && (!q || (w.title || "").toLowerCase().includes(q)))
-  .map(({ w, i }) => `<button class="wi ${i === adm.wk ? "sel" : ""}" data-a="selw" data-i="${i}"><b>${esc(w.title || "Untitled")}</b><span class="muted">${avg(w)}% · ${w.archived ? "Past" : "Current"} ${w.tasks.some(t => stOf(t) === "blocked") ? '<span class="badge blocked">Blocked</span>' : ""}</span><div class="bar sm"><span style="width:${avg(w)}%;transition:none"></span></div></button>`).join(""); return h || `<div class="empty">No matches</div>`; };
-const SWATCH = ["#5b8cff", "#8a3cff", "#ff5b9a", "#ff8a3c", "#f5b942", "#2ee6a0", "#12c4c4"];
+  .map(({ w, i }) => `<button class="wi ${i === adm.wk ? "sel" : ""}" data-a="selw" data-i="${i}"><b>${esc(w.title || "Untitled")}</b><span class="muted">${avg(w)}% · ${w.archived ? "Past" : "Current"}${visOf(w) === "draft" ? '<span class="vis">Draft</span>' : visOf(w) === "sched" ? '<span class="vis">Scheduled</span>' : ""} ${w.tasks.some(t => stOf(t) === "blocked") ? '<span class="badge blocked">Blocked</span>' : ""}</span><div class="bar sm"><span style="width:${avg(w)}%;transition:none"></span></div></button>`).join(""); return h || `<div class="empty">No matches</div>`; };
+
+const pad2 = pad, fmtD = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const toLocalInput = ms => { const d = new Date(ms); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const visOf = w => w.draft ? "draft" : +w.publishAt > Date.now() ? "sched" : "live";
+const nid = p => p + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+const nextWeekId = D => Math.max(0, ...D.WEEKS.map(w => +w.id || 0)) + 1;
+const recTasks = D => (D.RECURRING || []).filter(r => r.name && r.name.trim()).map(r => ({ name: r.name.trim(), progress: 0, note: r.note || (r.every === "day" ? "Daily habit" : ""), rec: r.id, recl: r.every === "day" ? "Daily" : "Weekly", ...(r.goal ? { goal: r.goal } : {}) }));
+const addMissingRec = (D, W) => { const have = new Set(W.tasks.map(t => t.rec).filter(Boolean)); const add = recTasks(D).filter(t => !have.has(t.rec)); W.tasks.push(...add); return add.length; };
+function nextRange(D) {
+  const last = D.WEEKS.map(weekRange).filter(Boolean).sort((x, y) => y[1] - x[1])[0]; if (!last) return null;
+  const st = new Date(last[1].getFullYear(), last[1].getMonth(), last[1].getDate() + 1), en = new Date(st.getFullYear(), st.getMonth(), st.getDate() + 6);
+  return { start: fmtD(st), end: fmtD(en) };
+}
+const shiftIso = (iso, days) => { if (!ISO.test(iso || "")) return iso; const d = pIso(iso); return fmtD(new Date(d.getFullYear(), d.getMonth(), d.getDate() + days)); };
+function newWeek(D, src) {   // src = { title?, summary?, notes?, tasks? }
+  const id = nextWeekId(D), r = nextRange(D);
+  const w = { id, title: src.title || "Week " + id, dates: "", summary: src.summary || "", tasks: (src.tasks || []).map(t => ({ name: t.name, progress: 0, note: t.note || "", ...(t.goal ? { goal: t.goal } : {}), ...(t.rec ? { rec: t.rec, recl: t.recl } : {}) })), notes: src.notes || "" };
+  if (r) { w.start = r.start; w.end = r.end; w.dates = fmtRange(w.start, w.end); }
+  addMissingRec(D, w); D.WEEKS.push(w); return w;
+}
 
 function weekEd(w, i) {
-  const P = `WEEKS.${i}.`;
-  return `<div class="card"><div class="row"><h3>Week details</h3><span class="acts"><button class="btn sm2" data-a="up" data-i="${i}" title="Move up">↑</button><button class="btn sm2" data-a="down" data-i="${i}" title="Move down">↓</button><button class="btn sm2" data-a="arch" data-i="${i}">${w.archived ? "Move to current" : "Move to past"}</button><button class="btn sm2" data-a="copyw" data-i="${i}" title="Copy this week as plain text">📋 Copy text</button><button class="btn sm2" data-a="dupw" data-i="${i}" title="Copy tasks into a new week with progress reset">Duplicate</button><button class="btn sm2" data-a="delw" data-i="${i}">Delete</button></span></div>
+  const P = `WEEKS.${i}.`, D = draft, vis = visOf(w), R = Array.isArray(w.reflect) ? w.reflect : [], gsel = (t, j) => D.GOALS.length ? `<select data-p="${P}tasks.${j}.goal" title="Goal this task counts towards"><option value="">🎯 No goal</option>${D.GOALS.map(g => `<option value="${esc(g.id)}" ${t.goal === g.id ? "selected" : ""}>🎯 ${esc(g.title || "Untitled goal")}</option>`).join("")}</select>` : "";
+  return `<div class="card"><div class="row"><h3>Week details</h3><span class="acts"><button class="btn sm2" data-a="up" data-i="${i}" title="Move up">↑</button><button class="btn sm2" data-a="down" data-i="${i}" title="Move down">↓</button><button class="btn sm2" data-a="arch" data-i="${i}">${w.archived ? "Move to current" : "Move to past"}</button><button class="btn sm2" data-a="copyshare" data-i="${i}" title="Copy the shareable link (with preview image)">🔗 Share link</button><button class="btn sm2" data-a="copyw" data-i="${i}" title="Copy this week as plain text">📋 Copy text</button><button class="btn sm2" data-a="tplsave" data-i="${i}" title="Save this week's tasks as a reusable template">📑 Save as template</button><button class="btn sm2" data-a="dupw" data-i="${i}" title="Copy tasks into a new week with progress reset">Duplicate</button><button class="btn sm2" data-a="delw" data-i="${i}">Delete</button></span></div>
     ${fld("Title", P + "title", w.title)}
     <div class="two">${fld("Start date", P + "start", w.start, { type: "date" })}${fld("End date", P + "end", w.end, { type: "date" })}</div>
     ${fld("Date label shown on the site", P + "dates", w.dates, { help: "Filled in automatically from the dates above (used by the Timeline and Calendar). You can still type your own." })}
     ${fld("Short summary", P + "summary", w.summary)}</div>
-  <div class="card"><div class="row"><h3>Tasks (${w.tasks.length})</h3><span class="acts"><button class="btn sm2" data-a="alldone" data-i="${i}">✓ All done</button><button class="btn sm2 on" data-a="addt" data-i="${i}">+ Add task</button></span></div>
+  <div class="card"><h3 style="margin-bottom:10px">Visibility</h3><div class="two"><div class="fld"><label>Who can see this week?</label><select data-vis="${i}"><option value="live" ${vis === "live" ? "selected" : ""}>Live: visible to everyone</option><option value="draft" ${vis === "draft" ? "selected" : ""}>Draft: hidden from visitors</option><option value="sched" ${vis === "sched" ? "selected" : ""}>Scheduled: goes live automatically</option></select></div>
+    ${vis === "sched" ? `<div class="fld"><label>Goes live at (your local time)</label><input type="datetime-local" data-dt="${i}" value="${toLocalInput(w.publishAt)}"></div>` : `<div></div>`}</div>
+    <small class="muted">${vis === "draft" ? "Nothing is published until you switch this to Live or Scheduled." : vis === "sched" ? "Hidden until then. It appears (and is announced on Discord) within a few minutes of that time, as soon as your uptime monitor or any visitor pings the site." : "Visible to everyone as soon as you Save &amp; publish."}</small></div>
+  <div class="card"><div class="row"><h3>Tasks (${w.tasks.length})</h3><span class="acts"><button class="btn sm2" data-a="addrec" data-i="${i}" title="Add your recurring tasks that this week doesn't have yet">🔁 Add recurring</button><button class="btn sm2" data-a="alldone" data-i="${i}">✓ All done</button><button class="btn sm2 on" data-a="addt" data-i="${i}">+ Add task</button></span></div>
     ${w.tasks.length ? w.tasks.map((t, j) => `<div class="trow"><div class="t1"><input data-p="${P}tasks.${j}.name" value="${esc(t.name)}" placeholder="Task name"><select data-p="${P}tasks.${j}.status"><option value="">Status: Auto</option>${Object.entries(ST).map(([k, v]) => `<option value="${k}" ${t.status === k ? "selected" : ""}>${v}</option>`).join("")}</select><span class="tbt"><button class="btn sm2" data-a="tup" data-i="${i}" data-j="${j}" title="Move up">↑</button><button class="btn sm2" data-a="tdown" data-i="${i}" data-j="${j}" title="Move down">↓</button><button class="btn sm2" data-a="dupt" data-i="${i}" data-j="${j}" title="Duplicate task">⧉</button><button class="btn sm2" data-a="delt" data-i="${i}" data-j="${j}" title="Remove task">✕</button></span></div>
       <div class="t2"><input type="range" min="0" max="100" step="5" data-p="${P}tasks.${j}.progress" value="${t.progress}"><input class="pn" type="number" min="0" max="100" data-p="${P}tasks.${j}.progress" value="${t.progress}"><span class="muted">%</span><button class="btn sm2" data-a="setp" data-i="${i}" data-j="${j}">✓ Done</button><input type="date" data-p="${P}tasks.${j}.due" value="${esc(t.due || "")}" title="Due date (optional)" style="width:auto"></div>
-      <input data-p="${P}tasks.${j}.note" value="${esc(t.note || "")}" placeholder="Note (optional)"></div>`).join("") : `<div class="empty">No tasks yet. Add your first one.</div>`}</div>
-  <div class="card"><h3 style="margin-bottom:10px">In-depth overview</h3>${fld("", P + "notes", w.notes, { area: 1, help: "A new line starts a new paragraph." })}</div>
+      <input data-p="${P}tasks.${j}.note" value="${esc(t.note || "")}" placeholder="Note (optional)">${D.GOALS.length || t.recl ? `<div class="t2">${gsel(t, j)}${t.recl ? `<span class="tag" style="margin:0">🔁 ${esc(t.recl)}</span>` : ""}</div>` : ""}</div>`).join("") : `<div class="empty">No tasks yet. Add your first one.</div>`}</div>
+  <div class="card"><h3 style="margin-bottom:10px">In-depth overview</h3>${fld("", P + "notes", w.notes, { area: 1, help: "Markdown works: <code># heading</code>, <code>- list</code>, <code>- [ ] checklist</code>, <code>**bold**</code>, <code>[link](https://…)</code>. A plain new line is still a new paragraph." })}
+    <div class="card notes" id="mdprev" style="margin:0">${w.notes && w.notes.trim() ? md(w.notes) : `<p class="muted">Preview appears here.</p>`}</div></div>
+  <div class="card"><h3 style="margin-bottom:10px">Weekly reflection</h3><p class="muted" style="margin-bottom:10px">Shown on the week page once you fill something in. Edit the questions under Site &amp; About.</p>${prompts().map((q, k) => fld(esc(q), `${P}reflect.${k}`, R[k], { area: 1 })).join("")}</div>
   <div class="card"><h3 style="margin-bottom:10px">Images</h3><div class="th">${(w.images || []).map((u, k) => `<div><img src="${esc(u)}" alt=""><button class="btn sm2" data-a="delimg" data-i="${i}" data-j="${k}">✕</button></div>`).join("")}</div>${(w.images || []).length ? "" : `<div class="empty" style="margin-bottom:10px">No images yet.</div>`}<div class="drop"><input type="file" accept="image/*" multiple data-up="week" data-i="${i}"></div></div>`;
 }
+
+const goalsPane = () => { const D = draft; return `<div class="row" style="margin-bottom:12px"><div><h3>Goals</h3><p class="muted">Long-term targets. Link tasks to a goal from the Weeks tab; the goal's progress is the average of its tasks.</p></div><button class="btn sm2 on" data-a="addgoal">+ Add goal</button></div>
+  ${D.GOALS.length ? D.GOALS.map((g, i) => { const P = `GOALS.${i}.`, n = D.WEEKS.flatMap(w => w.tasks).filter(t => t.goal === g.id).length;
+    return `<div class="card"><div class="row"><b>🎯 ${esc(g.title || "Untitled goal")}</b><span class="acts"><span class="muted">${n} linked task${n === 1 ? "" : "s"}</span><button class="btn sm2" data-a="delgoal" data-i="${i}">Delete</button></span></div>${fld("Title", P + "title", g.title)}${fld("Description (Markdown)", P + "desc", g.desc, { area: 1 })}
+      <div class="two">${fld("Target date", P + "target", g.target, { type: "date" })}${fld("Manual progress %", P + "manual", g.manual || 0, { type: "number", help: "Only used while no tasks are linked." })}</div></div>`; }).join("") : `<div class="empty">No goals yet.</div>`}`; };
+
+const planPane = () => { const D = draft; return `<div class="card"><div class="row"><div><h3>Recurring tasks</h3><p class="muted">Habits that are added to every new week automatically (from "Add week", the template menu and the Discord <code>/addweek</code>).</p></div><button class="btn sm2 on" data-a="addrecur">+ Add recurring task</button></div>
+  ${D.RECURRING.length ? D.RECURRING.map((r, i) => { const P = `RECURRING.${i}.`; return `<div class="trow"><div class="t1"><input data-p="${P}name" value="${esc(r.name || "")}" placeholder="e.g. Review notes"><select data-p="${P}every"><option value="week" ${r.every !== "day" ? "selected" : ""}>Weekly</option><option value="day" ${r.every === "day" ? "selected" : ""}>Daily habit</option></select><span class="tbt"><button class="btn sm2" data-a="delrecur" data-i="${i}">✕</button></span></div><input data-p="${P}note" value="${esc(r.note || "")}" placeholder="Note (optional)">${D.GOALS.length ? `<select data-p="${P}goal"><option value="">🎯 No goal</option>${D.GOALS.map(g => `<option value="${esc(g.id)}" ${r.goal === g.id ? "selected" : ""}>🎯 ${esc(g.title)}</option>`).join("")}</select>` : ""}</div>`; }).join("") : `<div class="empty">None yet.</div>`}</div>
+  <div class="card"><h3 style="margin-bottom:6px">Week templates</h3><p class="muted" style="margin-bottom:10px">Save a week from the Weeks tab ("Save as template"), then start new weeks from it with the "New from template" menu. Tasks are copied with progress reset.</p>
+  ${D.TEMPLATES.length ? D.TEMPLATES.map((t, i) => `<div class="al"><span><input data-p="TEMPLATES.${i}.name" value="${esc(t.name || "")}" style="margin:0;width:min(260px,60vw)"> <span class="muted">${(t.tasks || []).length} task${(t.tasks || []).length === 1 ? "" : "s"}</span></span><button class="btn sm2" data-a="tpldel" data-i="${i}">Delete</button></div>`).join("") : `<div class="empty">No templates yet.</div>`}</div>`; };
+
+const logPane = () => { const L = draft.LOG;
+  if (!L) return `<div class="card"><h3 style="margin-bottom:6px">Changelog &amp; roadmap</h3><p class="muted" style="margin-bottom:10px">Visitors currently see the built-in example. Customise it to write your own.</p><button class="btn sm2 on" data-a="logdef">Customise</button></div>`;
+  return `<div class="card"><div class="row"><div><h3>Roadmap</h3></div><button class="btn sm2 on" data-a="addrm">+ Add item</button></div>
+  ${L.roadmap.length ? L.roadmap.map((r, i) => `<div class="trow"><div class="t1"><input data-p="LOG.roadmap.${i}.title" value="${esc(r.title || "")}" placeholder="What is it?"><select data-p="LOG.roadmap.${i}.status">${[["planned", "Planned"], ["building", "In progress"], ["shipped", "Shipped"]].map(([k, l]) => `<option value="${k}" ${r.status === k ? "selected" : ""}>${l}</option>`).join("")}</select><span class="tbt"><button class="btn sm2" data-a="delrm" data-i="${i}">✕</button></span></div><input data-p="LOG.roadmap.${i}.note" value="${esc(r.note || "")}" placeholder="Note (optional)"></div>`).join("") : `<div class="empty">Empty.</div>`}</div>
+  <div class="card"><div class="row"><div><h3>Changelog</h3></div><button class="btn sm2 on" data-a="addcl">+ Add entry</button></div>
+  ${L.changelog.length ? L.changelog.map((c, i) => `<div class="trow"><div class="t1" style="grid-template-columns:150px 1fr auto"><input type="date" data-p="LOG.changelog.${i}.date" value="${esc(c.date || "")}"><input data-p="LOG.changelog.${i}.title" value="${esc(c.title || "")}" placeholder="Title"><span class="tbt"><button class="btn sm2" data-a="delcl" data-i="${i}">✕</button></span></div><textarea data-p="LOG.changelog.${i}.items" placeholder="- What changed (Markdown list)">${esc(c.items || "")}</textarea></div>`).join("") : `<div class="empty">Empty.</div>`}</div>`; };
 
 function pane() {
   const D = draft, S = D.SITE;
   if (adm.tab === "dash") return dash();
-  if (adm.tab === "weeks") return `<div class="wgrid"><div class="wside"><input data-q="1" placeholder="Search weeks…" value="${esc(adm.q)}"><div class="seg">${[["all", "All"], ["cur", "Current"], ["past", "Past"]].map(([k, l]) => `<button class="btn ${adm.f === k ? "on" : ""}" data-a="flt" data-k="${k}">${l}</button>`).join("")}</div><div id="wlist" style="display:flex;flex-direction:column;gap:8px">${wlist()}</div><button class="btn sm2 on" data-a="addw">+ Add week</button></div><div>${D.WEEKS[adm.wk] ? weekEd(D.WEEKS[adm.wk], adm.wk) : `<div class="empty">No weeks yet. Click “Add week”.</div>`}</div></div>`;
-  if (adm.tab === "site") return `<div class="card"><h3 style="margin-bottom:10px">Basics</h3>${fld("Site title", "SITE.title", S.title)}${fld("Tagline", "SITE.tagline", S.tagline)}
+  if (adm.tab === "goals") return goalsPane();
+  if (adm.tab === "plan") return planPane();
+  if (adm.tab === "log") return logPane();
+  if (adm.tab === "weeks") return `<div class="wgrid"><div class="wside"><input data-q="1" placeholder="Search weeks…" value="${esc(adm.q)}"><div class="seg">${[["all", "All"], ["cur", "Current"], ["past", "Past"]].map(([k, l]) => `<button class="btn ${adm.f === k ? "on" : ""}" data-a="flt" data-k="${k}">${l}</button>`).join("")}</div><div id="wlist" style="display:flex;flex-direction:column;gap:8px">${wlist()}</div><button class="btn sm2 on" data-a="addw">+ Add week</button><button class="btn sm2" data-a="duplast" title="Copy the latest week's tasks into a new week, dates moved forward 7 days">⧉ Duplicate last week</button>${D.TEMPLATES.length ? `<select data-tpl="1" style="margin:0"><option value="">+ New from template…</option>${D.TEMPLATES.map(t => `<option value="${esc(t.id)}">${esc(t.name || "Untitled")}</option>`).join("")}</select>` : ""}</div><div>${D.WEEKS[adm.wk] ? weekEd(D.WEEKS[adm.wk], adm.wk) : `<div class="empty">No weeks yet. Click “Add week”.</div>`}</div></div>`;
+  if (adm.tab === "site") { if (!Array.isArray(S.prompts)) S.prompts = [...DEF_PROMPTS]; const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    return `<div class="card"><h3 style="margin-bottom:10px">Basics</h3>${fld("Site title", "SITE.title", S.title)}${fld("Tagline", "SITE.tagline", S.tagline)}
     <div class="fld"><label>Week shown in the home progress bar</label><select data-p="SITE.currentWeek" data-num="1">${D.WEEKS.map(w => `<option value="${w.id}" ${w.id == S.currentWeek ? "selected" : ""}>${esc(w.title)}</option>`).join("")}</select></div></div>
-    <div class="card"><h3 style="margin-bottom:10px">About page</h3>${fld("", "ABOUT", D.ABOUT, { area: 1, help: "A new line starts a new paragraph." })}</div>
-    <div class="card"><h3 style="margin-bottom:10px">Extras</h3>${fld("Discord user ID", "SITE.discordId", S.discordId, { help: "Shows your avatar and status in the top-left." })}${fld("Uptime counter start", "SITE.launchDate", S.launchDate, { help: "Format: 2026-11-17T00:00:00" })}</div>`;
+    <div class="card"><h3 style="margin-bottom:10px">About page</h3>${fld("", "ABOUT", D.ABOUT, { area: 1, help: "Markdown works here too. A new line starts a new paragraph." })}</div>
+    <div class="card"><h3 style="margin-bottom:10px">Weekly reflection questions</h3>${[0, 1, 2].map(k => fld("Question " + (k + 1), "SITE.prompts." + k, S.prompts[k])).join("")}</div>
+    <div class="card"><h3 style="margin-bottom:10px">Weekly summary on Discord</h3><label class="chk2"><input type="checkbox" data-p="SITE.summaryOn" ${S.summaryOn ? "checked" : ""}> Post a progress summary automatically every week</label>
+      <div class="two3" style="margin-top:12px"><div class="fld"><label>Day</label><select data-p="SITE.summaryDay" data-num="1">${DAYS.map((d, k) => `<option value="${k}" ${+S.summaryDay === k ? "selected" : ""}>${d}</option>`).join("")}</select></div>${fld("From hour (0-23)", "SITE.summaryHour", S.summaryHour ?? 18, { type: "number" })}${fld("Timezone", "SITE.timezone", S.timezone || "", { ph: "Europe/London" })}</div>
+      <small class="muted">Sent to <code>DISCORD_ANNOUNCE_WEBHOOK</code> (or <code>DISCORD_WEBHOOK</code> if that isn't set). It goes out within minutes of the time you pick, as long as your uptime monitor (or any visitor) pings the site.</small></div>
+    <div class="card"><h3 style="margin-bottom:10px">Extras</h3>${fld("Discord user ID", "SITE.discordId", S.discordId, { help: "Shows your avatar and status in the top-left." })}${fld("Uptime counter start", "SITE.launchDate", S.launchDate, { help: "Format: 2026-11-17T00:00:00" })}</div>`; }
   if (adm.tab === "look") return `<div class="card"><h3 style="margin-bottom:10px">Images</h3>${imgFld("Logo", "logo", S.logo)}${imgFld("Background image", "bgImage", S.bgImage)}</div>
-    <div class="card"><h3 style="margin-bottom:10px">Accent colour</h3><div class="sw">${SWATCH.map(c => `<button style="background:${c}" data-a="acc" data-k="${c}" title="${c}"></button>`).join("")}</div><div class="acc"><input type="color" data-p="SITE.accent" value="${okHex(S.accent) ? S.accent : ACC}"><code id="accv">${okHex(S.accent) ? S.accent : ACC}</code><button class="btn sm2" data-a="accreset">Reset</button></div></div>`;
+    <div class="card"><h3 style="margin-bottom:10px">Accent colour</h3><div class="sw">${SWATCH.map(c => `<button style="background:${c}" data-a="acc" data-k="${c}" title="${c}"></button>`).join("")}</div><div class="acc"><input type="color" data-p="SITE.accent" value="${okHex(S.accent) ? S.accent : ACC}"><code id="accv">${okHex(S.accent) ? S.accent : ACC}</code><button class="btn sm2" data-a="accreset">Reset</button></div><p class="muted">This is the default. Visitors can pick their own accent from the 🎨 button.</p></div>`;
   return `<div class="card"><h3 style="margin-bottom:10px">Site status</h3><p style="margin-bottom:12px"><span class="live ${siteOn === false ? "off" : ""}"><i></i>${siteOn === null ? "Checking…" : siteOn ? "Live: visitors can see the site" : "Offline: visitors see a maintenance page"}</span></p>
-    ${siteOn === false ? `<button class="btn sm2 on" data-a="siteon">Turn site ON</button>` : `<div class="fld"><label>Maintenance message (optional)</label><input id="offmsg" maxlength="200" placeholder="Back at 6pm" value="${esc(offMsg)}"></div><button class="btn sm2" data-a="siteoff">Turn site OFF</button>`}</div>
-    <div class="card"><h3 style="margin-bottom:6px">Backup & restore</h3><p class="muted" style="margin-bottom:10px">Download all settings, weeks and tasks. Restoring loads a file into your draft; nothing goes live until you Save & publish.</p><div class="drop"><button class="btn sm2" data-a="export">⬇ Download backup</button><button class="btn sm2" data-a="dbk">📤 Send backup to Discord</button><input type="file" accept="application/json" data-imp="1"></div>
+    ${siteOn === false ? `<button class="btn sm2 on" data-a="siteon">Turn site ON</button>` : `<div class="fld"><label>Maintenance message (optional)</label><input id="offmsg" maxlength="200" placeholder="Back at 6pm" value="${esc(offMsg)}"></div>
+    <div class="fld"><label>Back at (optional: shows a live countdown)</label><input type="datetime-local" data-off="1" value="${offUntil > Date.now() ? toLocalInput(offUntil) : ""}"><div class="acts" style="margin-top:6px">${[[15, "15 min"], [30, "30 min"], [60, "1 hour"], [180, "3 hours"]].map(([m, l]) => `<button class="btn sm2" data-a="offmin" data-k="${m}">${l}</button>`).join("")}<button class="btn sm2" data-a="offmin" data-k="0">Clear</button></div></div><button class="btn sm2" data-a="siteoff">Turn site OFF</button>`}</div>
+    <div class="card"><h3 style="margin-bottom:6px">Backup &amp; restore</h3><p class="muted" style="margin-bottom:10px">Download all settings, weeks and tasks. Restoring loads a file into your draft; nothing goes live until you Save &amp; publish.</p><div class="drop"><button class="btn sm2" data-a="export">⬇ Download backup</button><button class="btn sm2" data-a="dbk">📤 Send backup to Discord</button><input type="file" accept="application/json" data-imp="1"></div>
     <p class="muted" style="margin-top:10px">If <code>DISCORD_WEBHOOK</code> is set, a backup file is also posted there automatically when you save (at most once every 5 minutes). Use a private channel.</p>
-    <div style="margin-top:16px"><h4 style="margin-bottom:6px">Saved versions</h4><p class="muted" style="margin-bottom:10px">The last 10 previous versions are kept automatically on the server every time you Save & publish.</p>${vers === null ? `<button class="btn sm2" data-a="vload">Show saved versions</button>` : vers.length ? vers.map((v, n) => `<div class="al"><span>${new Date(v.t).toLocaleString()} · ${v.weeks} weeks</span><button class="btn sm2" data-a="vrest" data-i="${n}">Restore</button></div>`).join("") : `<div class="empty">No older versions yet.</div>`}</div></div>
+    <div style="margin-top:16px"><h4 style="margin-bottom:6px">Saved versions</h4><p class="muted" style="margin-bottom:10px">The last 10 previous versions are kept automatically on the server every time you Save &amp; publish.</p>${vers === null ? `<button class="btn sm2" data-a="vload">Show saved versions</button>` : vers.length ? vers.map((v, n) => `<div class="al"><span>${new Date(v.t).toLocaleString()} · ${v.weeks} weeks</span><button class="btn sm2" data-a="vrest" data-i="${n}">Restore</button></div>`).join("") : `<div class="empty">No older versions yet.</div>`}</div></div>
+    <div class="card"><h3 style="margin-bottom:10px">Follow &amp; share</h3><p class="muted" style="margin-bottom:10px">Feeds: <a class="elink" href="/feed.xml" target="_blank">/feed.xml</a> (Atom) · <a class="elink" href="/rss.xml" target="_blank">/rss.xml</a> (RSS). Every week has a share link like <code>/w/1</code> with its own preview image.</p><button class="btn sm2" data-a="sumnow">📊 Post the weekly summary to Discord now</button></div>
     <div class="card"><h3 style="margin-bottom:10px">System checks</h3>${checks()}</div>
-    <div class="card"><h3 style="margin-bottom:6px">Discord commands</h3><p class="muted" style="margin-bottom:10px">Only needed once, or after the commands change.</p><button class="btn sm2" data-a="regcmds">Register Discord commands</button></div>`;
+    <div class="card"><h3 style="margin-bottom:6px">Discord commands</h3><p class="muted" style="margin-bottom:10px">Only needed once, or after the commands change (this update adds <code>/summary</code> and a <code>minutes</code> option on <code>/site</code>).</p><button class="btn sm2" data-a="regcmds">Register Discord commands</button></div>`;
+}
+
+let FULLBUSY = 0;
+async function loadFull() {   // admins load the complete data (drafts and scheduled weeks included) separately from the public view
+  if (loadingFull) return; loadingFull = true;
+  const r = await post({ full: true }, pw).catch(() => null); loadingFull = false;
+  if (!r) { adminErr = "Couldn’t reach the server."; return admin(); }
+  if (r.status === 401 || r.status === 429) { pw = ""; sessionStorage.removeItem("pw"); return admin(); }
+  if (!r.ok) { adminErr = "Couldn’t load your content (error " + r.status + ")."; return admin(); }
+  let d = null; try { d = await r.json(); } catch (e) {}
+  FULL = d && d.SITE && d.WEEKS ? clone(d) : null;
+  draft = draftFrom(FULL ? clone(FULL) : clone({ SITE, WEEKS, ABOUT })); dirty = false; hist = [];
+  if (location.hash === "#admin") admin();
 }
 
 function updDirty() { $("savebar") && $("savebar").classList.toggle("show", dirty); const p = $("dpill"); if (p) { p.className = "pill" + (dirty ? " dirty" : ""); p.textContent = dirty ? "Unsaved changes" : "All changes saved" + (UPD ? " · last published " + rel(UPD) : ""); }
@@ -558,11 +838,14 @@ function admin() {
     };
     return;
   }
-  if (!draft) { draft = clone({ SITE, WEEKS, ABOUT }); dirty = false; }
+  if (!draft) {
+    if (adminErr) { app.innerHTML = `<div class="card" style="max-width:480px;margin:60px auto;text-align:center"><p>${esc(adminErr)}</p><button class="btn on" data-v="retryfull" style="margin-top:12px">Try again</button></div>`; return; }
+    app.innerHTML = `<p class="muted" style="text-align:center;margin-top:60px">Loading your content…</p>`; loadFull(); return;
+  }
   if (!chk) loadChk();
   if (siteOn === null) fetch("/api/site").then(r => r.json()).then(j => { siteOn = j.on; if (["ctl", "dash"].includes(adm.tab) && draft) admin(); }).catch(() => {});
   adm.wk = Math.max(0, Math.min(adm.wk, draft.WEEKS.length - 1));
-  const tabs = [["dash", "Dashboard"], ["weeks", "Weeks"], ["site", "Site & About"], ["look", "Appearance"], ["ctl", "Controls"]];
+  const tabs = [["dash", "Dashboard"], ["weeks", "Weeks"], ["goals", "Goals"], ["plan", "Templates & habits"], ["log", "Changelog"], ["site", "Site & About"], ["look", "Appearance"], ["ctl", "Controls"]];
   app.innerHTML = `<div class="ed adm"><div class="admtop"><div><h2>Admin</h2><span class="pill" id="dpill">All changes saved</span></div><div class="admact"><button class="btn sm2" data-a="undo" title="Undo (Ctrl+Z)">↶ Undo</button><a class="btn sm2" href="#home">View site</a><button class="btn sm2" data-a="out">Log out</button></div></div>
     <div class="tabs">${tabs.map(([k, l]) => `<button class="${adm.tab === k ? "on" : ""}" data-a="tab" data-k="${k}">${l}</button>`).join("")}</div>${pane()}</div>
     <div class="savebar" id="savebar"><span>You have unsaved changes</span><button class="btn sm2" data-a="discard">Discard</button><button class="btn sm2 on" data-a="save">Save &amp; publish</button></div>`;
@@ -571,18 +854,25 @@ function admin() {
 
 document.addEventListener("input", e => {
   if (e.target.id === "offmsg") offMsg = e.target.value;
+  if (e.target.dataset.off != null) { const ms = new Date(e.target.value).getTime(); offUntil = Number.isFinite(ms) ? ms : 0; return; }
+  if (e.target.dataset.dt != null && draft) { const w = draft.WEEKS[+e.target.dataset.dt], ms = new Date(e.target.value).getTime(); snap(); if (Number.isFinite(ms)) w.publishAt = ms; else delete w.publishAt; markDirty(); return; }
+  if (e.target.dataset.vis != null && draft) { const w = draft.WEEKS[+e.target.dataset.vis], v = e.target.value; snap(true);
+    if (v === "live") { delete w.draft; delete w.publishAt; } else if (v === "draft") { w.draft = true; delete w.publishAt; } else { delete w.draft; if (!(+w.publishAt > Date.now())) { const d = new Date(Date.now() + 864e5); d.setMinutes(0, 0, 0); w.publishAt = d.getTime(); } }
+    markDirty(); $("wlist") && ($("wlist").innerHTML = wlist()); admin(); return; }
+  if (e.target.dataset.tpl != null) return;
   if (e.target.dataset.q) { adm.q = e.target.value; $("wlist").innerHTML = wlist(); return; }
   const p = e.target.dataset.p; if (!p || !draft) return;
   const t = e.target, isN = t.type === "range" || t.type === "number";
-  const v = t.dataset.num ? Number(t.value) : isN ? Math.min(100, Math.max(0, Number(t.value) || 0)) : t.value;
+  const v = t.type === "checkbox" ? t.checked : t.dataset.num ? Number(t.value) : isN ? Math.min(100, Math.max(0, Number(t.value) || 0)) : t.value;
   if (p === "SITE.accent") { accent(v); $("accv").textContent = v; }
   snap(); const k = p.split("."); let o = draft;
-  while (k.length > 1) o = o[k.shift()];
+  while (k.length > 1) { const key = k.shift(); if (o[key] == null) o[key] = /^\d+$/.test(k[0]) ? [] : {}; o = o[key]; }
   o[k[0]] = v;
   if (isN) document.querySelectorAll(`[data-p="${p}"]`).forEach(x => { if (x !== t) x.value = v; });
   const m = p.match(/^WEEKS\.(\d+)\.(start|end)$/);
   if (m) { const w = draft.WEEKS[+m[1]]; w.dates = fmtRange(w.start, w.end); const f = document.querySelector(`[data-p="WEEKS.${m[1]}.dates"]`); if (f) f.value = w.dates; }
   if (/^WEEKS\.\d+\.(title|archived|tasks)/.test(p) && $("wlist")) $("wlist").innerHTML = wlist();
+  if (/^WEEKS\.\d+\.notes$/.test(p) && $("mdprev")) $("mdprev").innerHTML = String(v).trim() ? md(v) : '<p class="muted">Preview appears here.</p>';
   markDirty();
 });
 
@@ -591,6 +881,11 @@ document.addEventListener("click", async e => {
   if (v) { const k = v.dataset.v, c = calM || today();
     if (k === "copyweek") { const w = WEEKS.find(x => String(x.id) === v.dataset.id); return w && copyTxt(weekText(w)); }
     if (k === "print") return print();
+    if (k === "share") return shareWeek(v.dataset.id);
+    if (k === "cheer") return sendCheer(v.dataset.w, v.dataset.e);
+    if (k === "vacc") { setVacc(v.dataset.k); const c = $("vcol"); if (c) c.value = v.dataset.k; return; }
+    if (k === "vaccreset") { setVacc(""); const c = $("vcol"); if (c) c.value = okHex(SITE.accent) ? SITE.accent : ACC; return; }
+    if (k === "retryfull") { adminErr = ""; return admin(); }
     if (k === "timeline" || k === "calendar") view = k;
     else if (k === "calprev") calM = new Date(c.getFullYear(), c.getMonth() - 1, 1);
     else if (k === "calnext") calM = new Date(c.getFullYear(), c.getMonth() + 1, 1);
@@ -608,12 +903,30 @@ document.addEventListener("click", async e => {
   else if (a === "dupw") { const c = clone(W); c.id = Math.max(0, ...D.WEEKS.map(w => w.id)) + 1; c.title = (W.title || "Week") + " (copy)"; delete c.updated; delete c.start; delete c.end; c.dates = ""; c.archived = false; c.tasks.forEach(t => { t.progress = 0; delete t.status; }); D.WEEKS.splice(i + 1, 0, c); adm.wk = i + 1; }
   else if (a === "dupt") W.tasks.splice(j + 1, 0, clone(W.tasks[j]));
   else if (a === "alldone") W.tasks.forEach(t => { t.progress = 100; delete t.status; });
-  else if (a === "addw") {
-    const id = Math.max(0, ...D.WEEKS.map(w => w.id)) + 1, last = D.WEEKS.map(weekRange).filter(Boolean).sort((x, y) => y[1] - x[1])[0];
-    const w = { id, title: "Week " + id, dates: "", summary: "", tasks: [], notes: "" };
-    if (last) { const s = new Date(last[1].getFullYear(), last[1].getMonth(), last[1].getDate() + 1), e2 = new Date(s.getFullYear(), s.getMonth(), s.getDate() + 6), f = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; w.start = f(s); w.end = f(e2); w.dates = fmtRange(w.start, w.end); }
-    D.WEEKS.push(w); adm.wk = D.WEEKS.length - 1; adm.tab = "weeks";
+  else if (a === "addw") { newWeek(D, {}); adm.wk = D.WEEKS.length - 1; adm.tab = "weeks"; }
+  else if (a === "duplast") {
+    const src = [...D.WEEKS].sort((x, y) => { const rx = weekRange(x), ry = weekRange(y); return (ry ? ry[1] : 0) - (rx ? rx[1] : 0); })[0] || D.WEEKS[D.WEEKS.length - 1];
+    if (!src) return toast("There is no week to copy yet.", "err");
+    const w = newWeek(D, { title: /\d+/.test(src.title || "") ? src.title.replace(/\d+/, nextWeekId(D)) : (src.title || "Week") + " (copy)", summary: src.summary, tasks: src.tasks });
+    w.tasks.forEach((t, k) => { const o = src.tasks[k]; if (o && o.due) t.due = shiftIso(o.due, 7); if (o && o.rec) { t.rec = o.rec; t.recl = o.recl; } });
+    adm.wk = D.WEEKS.length - 1; adm.tab = "weeks"; toast("Copied into a new week. Dates moved forward by a week.");
   }
+  else if (a === "addrec") { const n = addMissingRec(D, W); toast(n ? `Added ${n} recurring task${n === 1 ? "" : "s"}.` : "This week already has all your recurring tasks."); }
+  else if (a === "tplsave") { const nm = prompt("Name this template:", W.title || "Template"); if (!nm) return;
+    D.TEMPLATES.push({ id: nid("t"), name: nm.slice(0, 80), summary: W.summary || "", notes: W.notes || "", tasks: W.tasks.filter(t => !t.rec).map(t => ({ name: t.name, note: t.note || "", ...(t.goal ? { goal: t.goal } : {}) })) }); toast("Template saved. Find it under Templates & habits."); }
+  else if (a === "tpldel") { if (!confirm("Delete this template?")) return; D.TEMPLATES.splice(i, 1); }
+  else if (a === "addgoal") D.GOALS.push({ id: nid("g"), title: "New goal", desc: "", target: "", manual: 0 });
+  else if (a === "delgoal") { if (!confirm("Delete this goal? Tasks linked to it stay, but lose the link.")) return; const gid = D.GOALS[i].id; D.GOALS.splice(i, 1); D.WEEKS.forEach(w => w.tasks.forEach(t => { if (t.goal === gid) delete t.goal; })); D.RECURRING.forEach(r => { if (r.goal === gid) delete r.goal; }); }
+  else if (a === "addrecur") D.RECURRING.push({ id: nid("r"), name: "", note: "", every: "week", goal: "" });
+  else if (a === "delrecur") D.RECURRING.splice(i, 1);
+  else if (a === "logdef") D.LOG = clone(LOG_DEFAULT);
+  else if (a === "addrm") D.LOG.roadmap.unshift({ id: nid("m"), title: "", status: "planned", note: "" });
+  else if (a === "delrm") D.LOG.roadmap.splice(i, 1);
+  else if (a === "addcl") D.LOG.changelog.unshift({ id: nid("c"), date: fmtD(new Date()), title: "", items: "" });
+  else if (a === "delcl") D.LOG.changelog.splice(i, 1);
+  else if (a === "offmin") { offUntil = +el.dataset.k ? Date.now() + +el.dataset.k * 60000 : 0; }
+  else if (a === "copyshare") return copyTxt(location.origin + "/w/" + W.id);
+  else if (a === "sumnow") { toast("Sending…"); const r = await post({ summary: true }, pw).catch(() => null); return toast(r && r.ok ? "Weekly summary posted to Discord." : "Failed: " + (r ? (await r.text()).slice(0, 120) : "couldn’t reach the server"), r && r.ok ? "" : "err"); }
   else if (a === "delw") { if (!confirm("Delete this week and all its tasks?")) return; D.WEEKS.splice(i, 1); }
   else if (a === "addt") W.tasks.push({ name: "", progress: 0, note: "" });
   else if (a === "delt") W.tasks.splice(j, 1);
@@ -626,21 +939,21 @@ document.addEventListener("click", async e => {
   else if (a === "clr") D.SITE[el.dataset.k] = "";
   else if (a === "acc") { D.SITE.accent = el.dataset.k; accent(el.dataset.k); }
   else if (a === "accreset") { D.SITE.accent = ACC; accent(ACC); }
-  else if (a === "discard") { if (!confirm("Throw away your unsaved changes?")) return; draft = clone({ SITE, WEEKS, ABOUT }); dirty = false; accent(SITE.accent); }
+  else if (a === "discard") { if (!confirm("Throw away your unsaved changes?")) return; draft = draftFrom(clone(FULL || { SITE, WEEKS, ABOUT })); dirty = false; accent(draft.SITE.accent); }
   else if (["siteoff", "siteon", "regcmds"].includes(a)) {
     const on = a === "siteon";
-    if (a === "siteoff" && !confirm("Turn the whole site OFF? Visitors will see a maintenance page" + (offMsg.trim() ? " saying: " + offMsg.trim() : "") + ".")) return;
+    if (a === "siteoff" && !confirm("Turn the whole site OFF? Visitors will see a maintenance page" + (offMsg.trim() ? " saying: " + offMsg.trim() : "") + (offUntil > Date.now() ? " with a countdown to " + new Date(offUntil).toLocaleString() : "") + ".")) return;
     toast("Working...");
-    const r = await fetch(a === "regcmds" ? "/api/register" : "/api/site", { method: "POST", headers: { "content-type": "application/json", "x-admin-password": pw }, body: JSON.stringify(a === "regcmds" ? {} : { on, message: offMsg.trim() }) }).catch(() => null);
+    const r = await fetch(a === "regcmds" ? "/api/register" : "/api/site", { method: "POST", headers: { "content-type": "application/json", "x-admin-password": pw }, body: JSON.stringify(a === "regcmds" ? {} : { on, message: offMsg.trim(), until: offUntil > Date.now() ? offUntil : 0 }) }).catch(() => null);
     if (!r) return toast("Couldn’t reach the server.", "err");
     if (a === "regcmds") return toast((await r.text()).slice(0, 220), r.ok ? "" : "err");
-    if (r.ok) { siteOn = on; toast(on ? "Site is back ON." : "Site is now OFF."); admin(); } else toast("Failed: " + r.status + " " + (await r.text()).slice(0, 100), "err");
+    if (r.ok) { siteOn = on; if (on) offUntil = 0; toast(on ? "Site is back ON." : "Site is now OFF."); admin(); } else toast("Failed: " + r.status + " " + (await r.text()).slice(0, 100), "err");
     return;
   }
   else if (a === "copyw") return copyTxt(weekText(W));
   else if (a === "dbk") { toast("Sending…"); const r = await post({ backup: true }, pw).catch(() => null); return toast(r && r.ok ? "Backup sent to your Discord channel." : "Failed: " + (r ? (await r.text()).slice(0, 100) : "couldn’t reach the server"), r && r.ok ? "" : "err"); }
   else if (a === "vload") { toast("Loading..."); const r = await post({ history: true }, pw).catch(() => null); if (!r || !r.ok) return toast("Couldn’t load versions" + (r ? " (" + r.status + ")" : ""), "err"); vers = await r.json(); }
-  else if (a === "vrest") { if (!confirm("Load this older version into your draft? Nothing goes live until you Save & publish.")) return; const r = await post({ version: i }, pw).catch(() => null); if (!r || !r.ok) return toast("Couldn’t load that version.", "err"); const d = await r.json(); snap(true); draft = { SITE: d.SITE, WEEKS: d.WEEKS, ABOUT: d.ABOUT || "" }; markDirty(); toast("Older version loaded into your draft. Review it, then Save & publish."); }
+  else if (a === "vrest") { if (!confirm("Load this older version into your draft? Nothing goes live until you Save & publish.")) return; const r = await post({ version: i }, pw).catch(() => null); if (!r || !r.ok) return toast("Couldn’t load that version.", "err"); const d = await r.json(); snap(true); draft = draftFrom(d); markDirty(); toast("Older version loaded into your draft. Review it, then Save & publish."); }
   else if (a === "out") { hist = []; chk = null; if (dirty && !confirm("You have unsaved changes. Log out anyway?")) return; pw = ""; sessionStorage.removeItem("pw"); draft = null; dirty = false; accent(SITE.accent); }
   else if (a === "save") return save();
   else return;
@@ -655,7 +968,7 @@ async function save() {
   const r = await post(draft, pw).catch(() => null);
   saving = false;
   if (r && r.ok) {
-    const d = await r.json(); apply(clone(d)); raw = JSON.stringify(d); draft = clone(d); vers = null; dirty = false; admin(); toast("Saved. It’s live for everyone.");
+    const d = await r.json(); FULL = clone(d); draft = draftFrom(clone(d)); apply(pubView(clone(d))); raw = null; vers = null; dirty = false; if (!dataReady) dataReady = true; admin(); toast("Saved. It’s live for everyone.");
   } else toast("Save failed: " + (r ? r.status + " " + (await r.text()).slice(0, 120) : "couldn’t reach the server"), "err");
 }
 addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "s" && draft && location.hash === "#admin") { e.preventDefault(); save(); } });
@@ -667,10 +980,12 @@ document.addEventListener("change", async e => {   // admin image uploads
   if (t.dataset.imp && draft) {
     try { const d = JSON.parse(await t.files[0].text()); if (!d.SITE || !Array.isArray(d.WEEKS)) throw 0; d.WEEKS.forEach(w => { w.tasks = Array.isArray(w.tasks) ? w.tasks : []; });
       if (!confirm("Replace your current draft with this backup?")) { t.value = ""; return; }
-      snap(true); draft = { SITE: d.SITE, WEEKS: d.WEEKS, ABOUT: d.ABOUT || "" }; markDirty(); admin(); toast("Backup loaded into your draft. Review it, then Save & publish.");
+      snap(true); draft = draftFrom(d); markDirty(); admin(); toast("Backup loaded into your draft. Review it, then Save & publish.");
     } catch { toast("That doesn’t look like a valid backup file.", "err"); }
     return;
   }
+  if (t.dataset.tpl != null && draft) { const tp = draft.TEMPLATES.find(x => x.id === t.value); t.value = ""; if (!tp) return; snap(true);
+    const w = newWeek(draft, { title: "", summary: tp.summary, notes: tp.notes, tasks: tp.tasks }); w.title = "Week " + w.id; adm.wk = draft.WEEKS.length - 1; markDirty(); admin(); toast("New week created from “" + tp.name + "”."); return; }
   const kind = t.dataset.up; if (!kind || !draft) return;
   for (const file of t.files) {
     toast("Uploading " + file.name + "...");
@@ -684,10 +999,20 @@ document.addEventListener("change", async e => {   // admin image uploads
 
 addEventListener("hashchange", () => { warn(); render(); });
 $("theme").onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+$("pal").onclick = e => { e.stopPropagation(); const p = $("palp"); p.hidden = !p.hidden; $("pal").setAttribute("aria-expanded", String(!p.hidden)); if (!p.hidden) p.innerHTML = paletteHtml(); };
+document.addEventListener("click", e => {
+  if (!e.target.closest("#palp,#pal")) { $("palp").hidden = true; $("pal").setAttribute("aria-expanded", "false"); }
+  if (!e.target.closest("details.more")) document.querySelectorAll("details.more[open]").forEach(d => d.open = false);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") { $("palp").hidden = true; document.querySelectorAll("details.more[open]").forEach(d => d.open = false); } });
+document.addEventListener("input", e => { if (e.target.id === "vcol") setVacc(e.target.value); });
+document.addEventListener("change", e => { if (e.target.id === "vmotion") { const m = e.target.checked ? "reduce" : "full"; root.dataset.motion = m; try { localStorage.setItem("motion", m); } catch (_) {} } });
 setTheme(root.dataset.theme || "dark");
+try { const bt = document.getElementById("boot"); if (bt) { const d = JSON.parse(bt.textContent); if (d && d.WEEKS && d.SITE) { apply(d); raw = JSON.stringify(d); dataReady = true; } } } catch (e) {}   // data embedded by the server: no blank flash
 look(); render(); tick(); setInterval(tick, 1000);
 discord(); setInterval(discord, 30000);
 loadUptime(); setInterval(loadUptime, 300000);
+loadCheers(); setInterval(() => { if (!document.hidden) loadCheers(); }, 60000);
 poll(); setInterval(poll, 8000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
 </script>
